@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 71 — Solid Waste, Recycling &amp; Circular Economy Engineering Lab | مختبر هندسة النفايات الصلبة وإعادة التدوير والاقتصاد الدائري — المطور مرتضى</title>
+<meta name="description" content="Interactive bilingual university lab: waste generation and composition, collection and transfer, MRF mass balance, composting C/N mixing, anaerobic digestion, landfill capacity/life with simplified Darcy leakage and leachate balance, LandGEM-style first-order landfill gas, waste-to-energy LHV, LCA-lite circularity and EPR, strict CSV diversion analysis. Educational only — simplified models labelled, not landfill design or permitting, not certified LCA, not construction. By المطور مرتضى / Developer Mortada.">
+<style>
+:root{--bg:#040a17;--bg2:#081426;--card:rgba(13,27,48,.78);--card2:rgba(17,36,63,.85);--line:rgba(56,189,248,.22);--txt:#e8f3ff;--mut:#9db8d6;--em:#34d399;--sky:#38bdf8;--vio:#a78bfa;--amber:#fbbf24;--red:#f87171;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(900px 550px at 5% 0%,rgba(167,139,250,.14),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,#03070f);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+#mzCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+#mzGlow{position:fixed;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.16),transparent 65%);pointer-events:none;z-index:0;transform:translate(-50%,-50%)}
+#mzScroll{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));z-index:60}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 14px 90px}
+nav{position:sticky;top:8px;z-index:50;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(8,20,38,.82);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+nav .brand{font-weight:800;letter-spacing:.4px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;font-size:.86rem;padding:4px 9px;border-radius:999px;border:1px solid transparent}
+nav a:hover{color:var(--txt);border-color:var(--line);background:rgba(56,189,248,.08)}
+#langBtn{margin-inline-start:auto;cursor:pointer;border:1px solid var(--line);background:linear-gradient(90deg,rgba(52,211,153,.18),rgba(56,189,248,.18));color:var(--txt);border-radius:999px;padding:6px 16px;font-weight:700}
+.hero{position:relative;margin-top:16px;border-radius:24px;padding:2px;background:conic-gradient(from var(--mz-ang,0deg),var(--em),var(--sky),var(--vio),var(--em));animation:mzspin 9s linear infinite}
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mzspin{to{--mz-ang:360deg}}
+.hero-in{background:rgba(6,15,30,.94);border-radius:22px;padding:22px 20px 16px;overflow:hidden}
+.lab-tag{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:1.5px;color:#06281c;background:linear-gradient(90deg,var(--em),var(--sky));border-radius:999px;padding:3px 14px}
+h1{margin:10px 0 4px;font-size:clamp(1.7rem,5.4vw,3rem);line-height:1.25;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mzflow 7s linear infinite;filter:drop-shadow(0 0 14px rgba(56,189,248,.25))}
+@keyframes mzflow{to{background-position:220% 0}}
+.sub{color:var(--mut);margin:2px 0 8px;font-size:1.02rem}
+.credit{font-weight:800}.credit .dev{color:var(--em)}
+#heroCanvas{width:100%;height:300px;display:block;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(10,25,47,.9),rgba(5,12,24,.95));margin-top:12px}
+.notice{margin-top:14px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);border-radius:14px;padding:10px 14px;font-size:.93rem}
+section{scroll-margin-top:110px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 14px 40px rgba(0,0,0,.4);position:relative;overflow:hidden}
+section::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio),var(--em));background-size:220% 100%;animation:mzflow 6s linear infinite}
+h2{margin:0 0 6px;font-size:1.35rem}
+h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--em),var(--sky));color:#04263a;font-size:1rem;margin-inline-end:8px;vertical-align:middle;animation:mzpulse 2.6s ease-in-out infinite}
+@keyframes mzpulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}50%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.lead{color:var(--mut);margin:4px 0 12px}
+.tag{display:inline-block;font-size:.74rem;font-weight:800;color:#3a2a02;background:var(--amber);border-radius:999px;padding:1px 10px;vertical-align:middle}
+.tag.edu{background:var(--vio);color:#1d103d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-top:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:12px 13px;position:relative;overflow:hidden;animation:mzglow 3.4s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:.7s}.kpi:nth-child(3n+1){animation-delay:1.3s}
+@keyframes mzglow{0%,100%{box-shadow:0 0 0 rgba(56,189,248,0)}50%{box-shadow:0 0 18px rgba(56,189,248,.28)}}
+.kpi::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:220% 100%;animation:mzflow 5s linear infinite}
+.kpi .kl{font-size:.8rem;color:var(--mut)}
+.kpi .kv{overflow-wrap:anywhere;font-size:1.42rem;font-weight:900;background:linear-gradient(90deg,#a7f3d0,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start}
+.kpi .ku{font-size:.78rem;color:var(--mut);direction:ltr;text-align:start}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin:12px 0}
+.f label{display:block;font-size:.83rem;color:var(--mut);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;background:rgba(4,12,24,.85);border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:9px 11px;font-size:1rem;direction:ltr;text-align:start}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--sky);border-color:transparent}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px;margin-top:10px}
+.rrow{background:rgba(6,16,32,.75);border:1px solid rgba(56,189,248,.14);border-radius:12px;padding:9px 12px}
+.rrow .rl{font-size:.8rem;color:var(--mut)}
+.rrow .rv{font-size:1.16rem;font-weight:800;color:#c9f7e3;direction:ltr;text-align:start;word-break:break-word}
+.rrow .rv small{color:var(--mut);font-weight:600}
+html[lang="en"] .eq-ar{display:none}html[lang="ar"] .eq-en{display:none}.eq{direction:ltr;text-align:left;background:rgba(4,12,24,.8);border:1px dashed rgba(167,139,250,.4);border-radius:12px;padding:10px 14px;font-family:Consolas,monospace;font-size:.86rem;color:#d8ccff;margin-top:12px;overflow-x:auto;white-space:pre-wrap}
+.warn{display:none;margin-top:11px;border:1px solid rgba(248,113,113,.55);background:rgba(248,113,113,.1);border-radius:12px;padding:9px 13px;font-size:.92rem}
+.warn.on{display:block}
+.err{display:none;margin-top:11px;border:1px solid rgba(251,191,36,.6);background:rgba(251,191,36,.1);border-radius:12px;padding:9px 13px;font-size:.92rem}
+.err.on{display:block}
+canvas.chart{width:100%;height:230px;display:block;margin-top:13px;background:rgba(4,12,24,.7);border:1px solid rgba(56,189,248,.16);border-radius:14px}
+.btn{cursor:pointer;border:0;border-radius:999px;padding:10px 20px;font-weight:800;color:#04263a;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));background-size:200% 100%;animation:mzflow 5s linear infinite;position:relative;overflow:hidden;margin:4px 2px}
+.btn.ghost{background:rgba(56,189,248,.12);color:var(--txt);border:1px solid var(--line);animation:none}
+label.btn{display:inline-block;min-height:44px;line-height:1.4;text-align:center;vertical-align:middle}
+label.btn:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:mzshine 3.6s ease-in-out infinite}
+@keyframes mzshine{0%,55%{left:-60%}85%,100%{left:120%}}
+.log{background:rgba(4,12,24,.8);border:1px solid rgba(56,189,248,.16);border-radius:12px;padding:10px 14px;font-size:.86rem;color:var(--mut);max-height:150px;overflow:auto;margin-top:12px}
+.log div{border-bottom:1px dashed rgba(56,189,248,.12);padding:3px 0}
+.tblwrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;direction:ltr}
+th,td{border:1px solid rgba(56,189,248,.18);padding:6px 9px;text-align:end;white-space:nowrap}
+th{background:rgba(56,189,248,.12);color:#c9f7e3}
+footer{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
+footer a{color:var(--sky);text-decoration:none;font-weight:700}
+.refs{font-size:.9rem;color:var(--mut)}
+.refs li{margin:4px 0}
+textarea.csv{width:100%;min-height:150px;background:rgba(4,12,24,.85);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:11px;font-family:Consolas,monospace;font-size:16px;direction:ltr;text-align:left}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:0;cursor:pointer;z-index:80;background:radial-gradient(circle at 32% 28%,#ffb3ab,#ef4444 45%,#991b1b 90%);box-shadow:0 10px 28px rgba(239,68,68,.5),inset 0 -8px 16px rgba(0,0,0,.35);animation:sabbob 3s ease-in-out infinite}
+@keyframes sabbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#sabBtn .eye{position:absolute;top:22px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:7px;height:9px;background:#111827;border-radius:50%;left:4px;top:5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 130px));display:none;flex-direction:column;background:rgba(8,20,38,.97);border:1px solid var(--line);border-radius:20px;z-index:81;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.on{display:flex}
+.sab-head{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(90deg,rgba(239,68,68,.22),rgba(56,189,248,.16));font-weight:900}
+.sab-head button{margin-inline-start:auto;background:none;border:0;color:var(--txt);font-size:1.15rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:13px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;padding:9px 13px;border-radius:15px;font-size:.93rem;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext}
+.msg.bot{background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.25);align-self:flex-start}
+.msg.me{background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.3);align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 9px}
+.quick button{cursor:pointer;border:1px solid var(--line);background:rgba(56,189,248,.1);color:var(--txt);border-radius:999px;padding:5px 12px;font-size:.82rem}
+.sab-in{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.sab-in input{font-size:16px;flex:1;background:rgba(4,12,24,.9);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:10px 15px;min-width:0}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}section,nav{backdrop-filter:none;-webkit-backdrop-filter:none}.btn{min-height:44px}.f input{min-height:44px}.quick button{min-height:44px;padding:10px 14px}footer a{display:inline-block;padding:10px 4px}#heroCanvas{height:190px}section{padding:15px;scroll-margin-top:84px}.kpi .kv{font-size:1.22rem}nav{gap:5px;padding:7px 9px}nav .brand{display:none}nav a{font-size:.8rem;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center}#langBtn{min-height:44px;order:-1;flex:none}.fields{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}.res{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#mzCanvas,#mzGlow{display:none}}
+
+.bars{margin-top:12px;display:grid;gap:7px}.bar-row{display:grid;grid-template-columns:130px 1fr 110px;gap:9px;align-items:center;font-size:.86rem}
+.bar-track{height:16px;background:rgba(4,12,24,.85);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--em),var(--sky),var(--vio));transition:width .5s ease}
+@media(max-width:640px){.bar-row{grid-template-columns:92px 1fr 84px}}
+</style>
+</head>
+<body>
+<div id="mzScroll"></div><canvas id="mzCanvas" aria-hidden="true"></canvas><div id="mzGlow" aria-hidden="true"></div>
+<div class="wrap">
+<nav aria-label="LAB 71"><span class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a><a href="#m1" data-ar="التوليد" data-en="Generation">التوليد</a><a href="#m2" data-ar="الجمع" data-en="Collection">الجمع</a><a href="#m3" data-ar="MRF" data-en="MRF">MRF</a><a href="#m4" data-ar="تسميد" data-en="Composting">تسميد</a><a href="#m5" data-ar="هضم لاهوائي" data-en="Digestion">هضم لاهوائي</a><a href="#m6" data-ar="مطمر" data-en="Landfill">مطمر</a><a href="#m7" data-ar="غاز مطمر" data-en="Landfill gas">غاز مطمر</a><a href="#m8" data-ar="طاقة" data-en="WtE">طاقة</a><a href="#m9" data-ar="دائرية" data-en="Circularity">دائرية</a><a href="#m10" data-ar="CSV صارم" data-en="Strict CSV">CSV صارم</a>
+<button id="langBtn" type="button">English</button></nav>
+<header class="hero"><div class="hero-in">
+<span class="lab-tag">LAB 71 · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS</span>
+<h1 data-ar="مختبر هندسة النفايات الصلبة وإعادة التدوير والاقتصاد الدائري" data-en="Solid Waste, Recycling &amp; Circular Economy Engineering Lab">مختبر هندسة النفايات الصلبة وإعادة التدوير والاقتصاد الدائري</h1>
+<p class="sub" data-ar="توليد وتركيب، جمع ونقل وسيط، موازنة كتلة MRF، تسميد بحل C/N جبري، هضم لاهوائي بـBMP تدخله، سعة مطمر وعمره مع دارسي وراشح مبسّطين موسومين، غاز مطمر باضمحلال درجة أولى بدفعات، تحويل نفايات لطاقة بـLHV تركيبي، LCA-lite ودائرية وEPR بعوامل مستخدم، وCSV تحويل صارم — حسابات حية من مدخلاتك." data-en="Generation and composition, collection and transfer, MRF mass balance, composting with algebraic C/N solving, anaerobic digestion with your BMP, landfill capacity and life with labelled simplified Darcy leakage and leachate balance, cohort first-order landfill gas, composition-LHV waste-to-energy, user-factor LCA-lite/circularity/EPR, and strict diversion CSV — live calculations from your inputs.">توليد وتركيب، جمع ونقل وسيط، موازنة كتلة MRF، تسميد بحل C/N جبري، هضم لاهوائي بـBMP تدخله، سعة مطمر وعمره مع دارسي وراشح مبسّطين موسومين، غاز مطمر باضمحلال درجة أولى بدفعات، تحويل نفايات لطاقة بـLHV تركيبي، LCA-lite ودائرية وEPR بعوامل مستخدم، وCSV تحويل صارم — حسابات حية من مدخلاتك.</p>
+<p class="credit"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada">المطور مرتضى / Developer Mortada</span> · <span class="dev">Developer: MURTAZA</span></p>
+<canvas id="heroCanvas" role="img" aria-label="مشهد متحرك لحلقة اقتصاد دائري وتيارات نفايات تدور" data-aria-ar="مشهد متحرك لحلقة اقتصاد دائري وتيارات نفايات تدور" data-aria-en="Animated circular-economy loop with orbiting waste streams"></canvas>
+<div class="notice"><strong data-ar="تعليمي فقط:" data-en="Educational only:">تعليمي فقط:</strong> <span data-ar="هذا المختبر ليس تصميم مطمر ولا ترخيصاً ولا LCA معتمداً ولا إنشاء، ولا بديلاً عن مهندس مرخّص وبيانات موقع وتركيب نفايات حقيقية مقاسة. كل نموذج مبسّط/تجريبي موسوم صراحة داخل قسمه بالعربي والإنجليزي، والعيّنة الاصطناعية موسومة SYNTHETIC." data-en="This lab is not landfill design or permitting, not certified LCA and not construction, and not a substitute for a licensed engineer and real measured site and waste-composition data. Every simplified/empirical model is explicitly labelled in its section in both languages, and the synthetic sample is labelled SYNTHETIC.">هذا المختبر ليس تصميم مطمر ولا ترخيصاً ولا LCA معتمداً ولا إنشاء، ولا بديلاً عن مهندس مرخّص وبيانات موقع وتركيب نفايات حقيقية مقاسة. كل نموذج مبسّط/تجريبي موسوم صراحة داخل قسمه بالعربي والإنجليزي، والعيّنة الاصطناعية موسومة SYNTHETIC.</span></div>
+</div></header>
+<section id="dashboard">
+<h2><span class="n">◈</span><span data-ar="لوحة التحكم الحية — 14 مؤشراً محسوباً" data-en="Live dashboard — 14 computed KPIs">لوحة التحكم الحية — 14 مؤشراً محسوباً</span></h2>
+<p class="lead"><span class="tag edu" data-ar="تعليمي — نماذج مبسّطة موسومة في أقسامها" data-en="Educational — simplified models labelled in their sections">تعليمي — نماذج مبسّطة موسومة في أقسامها</span></p>
+<p class="lead" data-ar="كل مؤشر محسوب لحظياً من مدخلات الأقسام أدناه؛ غيّر قيمة مرتبطة وستتحدث اللوحة والرسوم فوراً. مدخلات غير صالحة أو تركيب لا يساوي 100٪ يعرض خطأ صريحاً والمؤشرات — بدل NaN." data-en="Every KPI is computed live from the section inputs below; change a linked input and the dashboard and charts update immediately. Invalid inputs or composition not summing to 100% show an explicit error and KPIs show — instead of NaN.">كل مؤشر محسوب لحظياً من مدخلات الأقسام أدناه؛ غيّر قيمة مرتبطة وستتحدث اللوحة والرسوم فوراً. مدخلات غير صالحة أو تركيب لا يساوي 100٪ يعرض خطأ صريحاً والمؤشرات — بدل NaN.</p>
+<div class="err" id="invalidBanner" role="alert"></div>
+<div class="kpis" id="kpiGrid"></div>
+<canvas class="chart" id="chartDash" role="img" aria-label="رسم كتل التيارات اليومية" data-aria-ar="رسم كتل التيارات اليومية" data-aria-en="Daily stream masses chart"></canvas>
+<div style="margin-top:12px">
+<button class="btn" id="expCsv" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+<button class="btn" id="expJson" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button>
+<span id="exportStatus" role="status"></span></div>
+<div class="log" id="eventLog" role="log" aria-label="سجل الأحداث" data-aria-ar="سجل الأحداث" data-aria-en="Event log"></div>
+</section>
+
+<section id="m1"><h2><span class="n">1</span><span data-ar="التوليد والتركيب: كتلة مستقبلية وتيارات ورطوبة وكثافة" data-en="Generation &amp; composition: future mass, streams, moisture, density">التوليد والتركيب: كتلة مستقبلية وتيارات ورطوبة وكثافة</span></h2>
+<p class="lead"><span data-ar="توليد = سكان × كغ/نسمة/يوم، ونمو هندسي للمستقبل، وتحويل عن الطمر بنسبة تدخلها. نسب التركيب الست قابلة للتحرير ويجب أن مجموعها 100٪ بالضبط (سماحية 0.01): إذا لم يكن كذلك يظهر خطأ صريح ولا يُطبَّع صامتاً أبداً وتظهر المؤشرات —." data-en="Generation = population × kg/capita/day, geometric growth for the future, and diversion at a rate you enter. The six composition percentages are editable and must sum to exactly 100% (0.01 tolerance): otherwise an explicit error appears, it is never silently normalised, and KPIs show —.">توليد = سكان × كغ/نسمة/يوم، ونمو هندسي للمستقبل، وتحويل عن الطمر بنسبة تدخلها. نسب التركيب الست قابلة للتحرير ويجب أن مجموعها 100٪ بالضبط (سماحية 0.01): إذا لم يكن كذلك يظهر خطأ صريح ولا يُطبَّع صامتاً أبداً وتظهر المؤشرات —.</span> <span class="tag"><span data-ar="تركيب يجب = 100٪ — لا تطبيع صامت" data-en="Composition must = 100% — no silent normalisation">تركيب يجب = 100٪ — لا تطبيع صامت</span></span></p>
+<div class="fields" id="f1"></div><div class="res" id="r1"></div><div class="warn" id="warn1" role="alert"></div>
+<canvas class="chart" id="chart1" role="img" aria-label="التوليد والتركيب: كتلة مستقبلية وتيارات ورطوبة وكثافة" data-aria-ar="التوليد والتركيب: كتلة مستقبلية وتيارات ورطوبة وكثافة" data-aria-en="Generation &amp; composition: future mass, streams, moisture, density"></canvas>
+<div class="eq">M = P·g/1000 [t/day] · P_future = P(1+r)^n · M_diverted = M·diversion · M_residual = M−M_diverted
+m_i = M·comp_i/100 · Σcomp_i = 100 (validated) · V = M·1000/ρ · M_dry = M(1−moisture)</div></section>
+<section id="m2"><h2><span class="n">2</span><span data-ar="الجمع والنقل الوسيط: حاويات وشاحنات ووقود وطاقم وكلفة/طن" data-en="Collection &amp; transfer: containers, trucks, fuel, crew, cost/t">الجمع والنقل الوسيط: حاويات وشاحنات ووقود وطاقم وكلفة/طن</span></h2>
+<p class="lead"><span data-ar="رحلات مطلوبة من كتلة التوليد اليومية (قسم 1) وحمولة شاحنة فعالة، مع تقريب لأعلى صريح. كل الكلف والأسعار والأجور إدخال مستخدم بوحدة عملة عامة — ليست أسعار سوق. سعة الحاويات فحص سعة فقط." data-en="Required trips from daily generated mass (Module 1) and effective truck payload, explicitly rounded up. All costs, prices and wages are user inputs in generic currency units — not market prices. Container capacity is a capacity check only.">رحلات مطلوبة من كتلة التوليد اليومية (قسم 1) وحمولة شاحنة فعالة، مع تقريب لأعلى صريح. كل الكلف والأسعار والأجور إدخال مستخدم بوحدة عملة عامة — ليست أسعار سوق. سعة الحاويات فحص سعة فقط.</span> <span class="tag"><span data-ar="كلف إدخال مستخدم — ليست أسعار سوق" data-en="User-input costs — not market prices">كلف إدخال مستخدم — ليست أسعار سوق</span></span></p>
+<div class="fields" id="f2"></div><div class="res" id="r2"></div><div class="warn" id="warn2" role="alert"></div>
+<canvas class="chart" id="chart2" role="img" aria-label="الجمع والنقل الوسيط: حاويات وشاحنات ووقود وطاقم وكلفة/طن" data-aria-ar="الجمع والنقل الوسيط: حاويات وشاحنات ووقود وطاقم وكلفة/طن" data-aria-en="Collection &amp; transfer: containers, trucks, fuel, crew, cost/t"></canvas>
+<div class="eq">trips = ceil(M / (truckCap·payload%)) · trucks = ceil(trips / tripsPerTruck)
+fuel = trips·routeKm·fuelL100/100 · crew-h = trucks·crew·shift · cost[currency/t] = totalCost[currency/day] / M</div></section>
+<section id="m3"><h2><span class="n">3</span><span data-ar="منشأة فرز MRF: موازنة كتلة واستخلاص وإيراد بأسعارك" data-en="MRF mass balance: recovery, residue, revenue at your prices">منشأة فرز MRF: موازنة كتلة واستخلاص وإيراد بأسعارك</span></h2>
+<p class="lead"><span data-ar="دخول MRF يوزَّع بتركيب قسم 1، وكل مادة تُستخلص بنسبة تدخلها. كفاءة الالتقاط معرّفة هنا: مستخلَص المواد المستهدفة فقط (بلا «أخرى» في البسط والمقام) ÷ كتلة المواد المستهدفة في الدخول — لذا لا تتجاوز 100٪ أبداً. الإيراد بأسعار تدخلها أنت، وقد تكون سالبة (كلفة قبول)." data-en="MRF input is split by the Module 1 composition and each material is recovered at a rate you enter. Capture efficiency is defined here as recovered target materials only (Other excluded from numerator and denominator) ÷ target-material mass in the input — so it can never exceed 100%. Revenue uses prices you enter, which may be negative (gate cost).">دخول MRF يوزَّع بتركيب قسم 1، وكل مادة تُستخلص بنسبة تدخلها. كفاءة الالتقاط معرّفة هنا: مستخلَص المواد المستهدفة فقط (بلا «أخرى» في البسط والمقام) ÷ كتلة المواد المستهدفة في الدخول — لذا لا تتجاوز 100٪ أبداً. الإيراد بأسعار تدخلها أنت، وقد تكون سالبة (كلفة قبول).</span> <span class="tag"><span data-ar="أسعار إدخال مستخدم" data-en="User-input prices">أسعار إدخال مستخدم</span></span></p>
+<div class="fields" id="f3"></div><div class="res" id="r3"></div><div class="warn" id="warn3" role="alert"></div>
+<canvas class="chart" id="chart3" role="img" aria-label="منشأة فرز MRF: موازنة كتلة واستخلاص وإيراد بأسعارك" data-aria-ar="منشأة فرز MRF: موازنة كتلة واستخلاص وإيراد بأسعارك" data-aria-en="MRF mass balance: recovery, residue, revenue at your prices"></canvas>
+<div class="eq">in_i = MRF_in·comp_i/100 · recovered_i = in_i·rec_i/100 · residue = in − Σrecovered
+capture = Σrecovered_target (excl. Other) / Σtarget_in (excl. Other) ≤ 100% · revenue[currency/day] = Σ recovered_i·price_i</div></section>
+<section id="m4"><h2><span class="n">4</span><span data-ar="التسميد: حل نسبة خلط C/N جبرياً وتهوية مبسّطة ومساحة" data-en="Composting: algebraic C/N mix ratio, simplified aeration, area">التسميد: حل نسبة خلط C/N جبرياً وتهوية مبسّطة ومساحة</span></h2>
+<p class="lead"><span data-ar="يحل نسبة B/A الرطبة جبرياً لهدف C/N من كربون/نيتروجين/رطوبة كل مادة؛ إذا لم توجد نسبة موجبة يظهر ذلك صراحة. طلب الأكسجين والهواء نموذج مبسّط موسوم بعوامل تدخلها — ليس تصميم تهوية." data-en="Solves the wet B/A ratio algebraically for a target C/N from each feedstock&#x27;s carbon/nitrogen/moisture; if no positive ratio exists that is stated explicitly. Oxygen and air demand are a labelled simplified model with factors you enter — not aeration design.">يحل نسبة B/A الرطبة جبرياً لهدف C/N من كربون/نيتروجين/رطوبة كل مادة؛ إذا لم توجد نسبة موجبة يظهر ذلك صراحة. طلب الأكسجين والهواء نموذج مبسّط موسوم بعوامل تدخلها — ليس تصميم تهوية.</span> <span class="tag"><span data-ar="تهوية مبسّطة — ليست تصميماً" data-en="Simplified aeration — not design">تهوية مبسّطة — ليست تصميماً</span></span></p>
+<div class="fields" id="f4"></div><div class="res" id="r4"></div><div class="warn" id="warn4" role="alert"></div>
+<canvas class="chart" id="chart4" role="img" aria-label="التسميد: حل نسبة خلط C/N جبرياً وتهوية مبسّطة ومساحة" data-aria-ar="التسميد: حل نسبة خلط C/N جبرياً وتهوية مبسّطة ومساحة" data-aria-en="Composting: algebraic C/N mix ratio, simplified aeration, area"></canvas>
+<div class="eq">c = (1−m)·C_dry · n = (1−m)·N_dry · r=B/A = (T·nA−cA)/(cB−T·nB), require r≥0
+O₂ = dryMass·VS%·degraded%·factor (simplified) · area = dailyVol·retention/height·aisleFactor
+Both at target ⇒ any ratio (shown r=0, labelled) · zero nitrogen ⇒ C/N undefined, Module 4 only</div></section>
+<section id="m5"><h2><span class="n">5</span><span data-ar="الهضم اللاهوائي: VS وBMP وغاز حيوي وطاقة وهاضم" data-en="Anaerobic digestion: VS, BMP, biogas, energy, digestate">الهضم اللاهوائي: VS وBMP وغاز حيوي وطاقة وهاضم</span></h2>
+<p class="lead"><span data-ar="ميثان = VS × BMP تدخله أنت (ليس قيمة مختبرية لهذا المختبر). طاقة من LHV ميثان تقريبي 9.97 kWh/م³ وكفاءات تدخلها. كتلة هاضم تقريبية مبسّطة: تغذية ناقص VS مدمَّر، تتجاهل تفاصيل ماء/غاز." data-en="Methane = VS × a BMP you enter (not a laboratory value from this lab). Energy from an approximate methane LHV of 9.97 kWh/m³ and efficiencies you enter. Digestate mass is a simplified approximation: feed minus destroyed VS, ignoring water/gas detail.">ميثان = VS × BMP تدخله أنت (ليس قيمة مختبرية لهذا المختبر). طاقة من LHV ميثان تقريبي 9.97 kWh/م³ وكفاءات تدخلها. كتلة هاضم تقريبية مبسّطة: تغذية ناقص VS مدمَّر، تتجاهل تفاصيل ماء/غاز.</span> <span class="tag"><span data-ar="BMP إدخال مستخدم — هاضم تقريبي مبسّط" data-en="User BMP — simplified digestate approximation">BMP إدخال مستخدم — هاضم تقريبي مبسّط</span></span></p>
+<div class="fields" id="f5"></div><div class="res" id="r5"></div><div class="warn" id="warn5" role="alert"></div>
+<canvas class="chart" id="chart5" role="img" aria-label="الهضم اللاهوائي: VS وBMP وغاز حيوي وطاقة وهاضم" data-aria-ar="الهضم اللاهوائي: VS وBMP وغاز حيوي وطاقة وهاضم" data-aria-en="Anaerobic digestion: VS, BMP, biogas, energy, digestate"></canvas>
+<div class="eq">VS = feed·TS%·VS_TS% · CH₄ = VS·BMP · biogas = CH₄/CH₄frac
+E_elec,net[kWh_e/day] = CH₄·9.97·η_elec·(1−parasitic) · heat[kWh_th/day] = CH₄·9.97·η_heat · digestate ≈ feed − VS·destroyed% (simplified)</div></section>
+<section id="m6"><h2><span class="n">6</span><span data-ar="المطمر: سعة وعمر وتسرب بطانة دارسي مبسّط وراشح مبسّط" data-en="Landfill: capacity, life, simplified Darcy liner leakage, simplified leachate">المطمر: سعة وعمر وتسرب بطانة دارسي مبسّط وراشح مبسّط</span></h2>
+<p class="lead"><span data-ar="سعة من مساحة×عمق×جزء قابل للاستخدام مقسومة على (1+نسبة غطاء) × كثافة دمك؛ عمر من متبقّي قسم 1 مع نموّه. تسرب البطانة دارسي مكافئ مبسّط جداً موسوم — ليس نموذج عيوب غشاء ولا تصميم/ترخيص مطمر. راشح موازنة ماء مبسّطة موسومة." data-en="Capacity from area×depth×usable fraction divided by (1+cover ratio) × compaction density; life from Module 1 residual with its growth. Liner leakage is a very simplified equivalent-Darcy model, labelled — not a geomembrane-defect model and not landfill design/permitting. Leachate is a labelled simplified water balance.">سعة من مساحة×عمق×جزء قابل للاستخدام مقسومة على (1+نسبة غطاء) × كثافة دمك؛ عمر من متبقّي قسم 1 مع نموّه. تسرب البطانة دارسي مكافئ مبسّط جداً موسوم — ليس نموذج عيوب غشاء ولا تصميم/ترخيص مطمر. راشح موازنة ماء مبسّطة موسومة.</span> <span class="tag"><span data-ar="دارسي وراشح مبسّطان — ليس تصميم/ترخيص مطمر" data-en="Simplified Darcy &amp; leachate — not landfill design/permitting">دارسي وراشح مبسّطان — ليس تصميم/ترخيص مطمر</span></span></p>
+<div class="fields" id="f6"></div><div class="res" id="r6"></div><div class="warn" id="warn6" role="alert"></div>
+<canvas class="chart" id="chart6" role="img" aria-label="المطمر: سعة وعمر وتسرب بطانة دارسي مبسّط وراشح مبسّط" data-aria-ar="المطمر: سعة وعمر وتسرب بطانة دارسي مبسّط وراشح مبسّط" data-aria-en="Landfill: capacity, life, simplified Darcy liner leakage, simplified leachate"></canvas>
+<div class="eq">capacity_t = A·depth·usable/(1+coverRatio)·ρ_compact · life: Σ residual_yr(1+g)^t = capacity
+q = k·(head+thickness)/thickness (simplified Darcy) · leachate = rain·(1−runoff−ET)·activeArea (simplified)</div></section>
+<section id="m7"><h2><span class="n">7</span><span data-ar="غاز مطمر: اضمحلال درجة أولى بدفعات (أسلوب LandGEM)" data-en="Landfill gas: first-order decay cohorts (LandGEM-style)">غاز مطمر: اضمحلال درجة أولى بدفعات (أسلوب LandGEM)</span></h2>
+<p class="lead"><span data-ar="كل دفعة سنوية تولّد Q=k·L₀·M·e^(−k·age) بعمر منتصف سنة، وتُجمع الدفعات. k وL₀ وGWP إدخال مستخدم موسوم؛ GWP بلا أفق زمني يفرضه المختبر. ليس قياس غاز ولا جرد انبعاثات رسمي." data-en="Each annual cohort generates Q=k·L₀·M·e^(−k·age) at mid-year age, and cohorts are summed. k, L₀ and GWP are labelled user inputs; the lab imposes no GWP time horizon. Not gas measurement and not an official emissions inventory.">كل دفعة سنوية تولّد Q=k·L₀·M·e^(−k·age) بعمر منتصف سنة، وتُجمع الدفعات. k وL₀ وGWP إدخال مستخدم موسوم؛ GWP بلا أفق زمني يفرضه المختبر. ليس قياس غاز ولا جرد انبعاثات رسمي.</span> <span class="tag"><span data-ar="k وL₀ وGWP إدخال مستخدم" data-en="User-input k, L₀, GWP">k وL₀ وGWP إدخال مستخدم</span></span></p>
+<div class="fields" id="f7"></div><div class="res" id="r7"></div><div class="warn" id="warn7" role="alert"></div>
+<canvas class="chart" id="chart7" role="img" aria-label="غاز مطمر: اضمحلال درجة أولى بدفعات (أسلوب LandGEM)" data-aria-ar="غاز مطمر: اضمحلال درجة أولى بدفعات (أسلوب LandGEM)" data-aria-en="Landfill gas: first-order decay cohorts (LandGEM-style)"></canvas>
+<div class="eq">Q_CH4 = Σ_cohorts k·L₀·M·e^(−k·age) · captured = Q·collectionEff · fugitive = Q(1−eff)(1−oxidation)
+CO₂e = fugitive_m³·0.717 kg/m³·GWP_user/1000 [t/yr]</div></section>
+<section id="m8"><h2><span class="n">8</span><span data-ar="تحويل نفايات إلى طاقة: LHV من التركيب وقدرة ورماد" data-en="Waste-to-energy: composition LHV, power, ash">تحويل نفايات إلى طاقة: LHV من التركيب وقدرة ورماد</span></h2>
+<p class="lead"><span data-ar="LHV موزون بتركيب قسم 1 وقيم LHV لكل تيار تدخلها أنت. قدرة حرارية ثم غلاية×توربين واستهلاك ذاتي. CO₂ أحفوري بعامل مستخدم موسوم. ليس تصميم محطة ولا تقييم انبعاثات مدخنة." data-en="Weighted LHV from Module 1 composition and per-stream LHV values you enter. Thermal power, then boiler×turbine and parasitic load. Fossil CO₂ from a labelled user factor. Not plant design and not stack-emissions assessment.">LHV موزون بتركيب قسم 1 وقيم LHV لكل تيار تدخلها أنت. قدرة حرارية ثم غلاية×توربين واستهلاك ذاتي. CO₂ أحفوري بعامل مستخدم موسوم. ليس تصميم محطة ولا تقييم انبعاثات مدخنة.</span> <span class="tag"><span data-ar="LHV وعامل CO₂ إدخال مستخدم" data-en="User-input LHV &amp; CO₂ factor">LHV وعامل CO₂ إدخال مستخدم</span></span></p>
+<div class="fields" id="f8"></div><div class="res" id="r8"></div><div class="warn" id="warn8" role="alert"></div>
+<canvas class="chart" id="chart8" role="img" aria-label="تحويل نفايات إلى طاقة: LHV من التركيب وقدرة ورماد" data-aria-ar="تحويل نفايات إلى طاقة: LHV من التركيب وقدرة ورماد" data-aria-en="Waste-to-energy: composition LHV, power, ash"></canvas>
+<div class="eq">LHV_mix = Σ comp_i·LHV_i/100 · P_th[MW_th] = feed_t/day·1000·LHV/86400
+P_net[MW_e] = P_th[MW_th]·η_boiler·η_turbine·(1−parasitic) · ash = feed·ash%</div></section>
+<section id="m9"><h2><span class="n">9</span><span data-ar="LCA-lite ودائرية وEPR: عوامل مستخدم — ليس LCA معتمداً" data-en="LCA-lite, circularity &amp; EPR: user factors — NOT certified LCA">LCA-lite ودائرية وEPR: عوامل مستخدم — ليس LCA معتمداً</span></h2>
+<p class="lead"><span data-ar="CO₂e متجنَّب من مستخلَص MRF (قسم 3) × عوامل تدخلها أنت — حدود جزئية معلنة، ليس LCA معتمداً ولا بصمة منتج. مؤشر دائرية معرّف داخل هذا المختبر فقط بالصيغة أدناه. رسم EPR من كمية مطروحة ورسم وتعديل بيئي تدخلها." data-en="Avoided CO₂e from MRF recovered mass (Module 3) × factors you enter — a stated partial boundary, NOT certified LCA and not a product footprint. The circularity index is defined only inside this lab by the formula below. EPR fee from placed-on-market tonnage, fee and eco-modulation you enter.">CO₂e متجنَّب من مستخلَص MRF (قسم 3) × عوامل تدخلها أنت — حدود جزئية معلنة، ليس LCA معتمداً ولا بصمة منتج. مؤشر دائرية معرّف داخل هذا المختبر فقط بالصيغة أدناه. رسم EPR من كمية مطروحة ورسم وتعديل بيئي تدخلها.</span> <span class="tag"><span data-ar="ليس LCA معتمداً — عوامل مستخدم" data-en="NOT certified LCA — user factors">ليس LCA معتمداً — عوامل مستخدم</span></span></p>
+<div class="fields" id="f9"></div><div class="res" id="r9"></div><div class="warn" id="warn9" role="alert"></div>
+<canvas class="chart" id="chart9" role="img" aria-label="LCA-lite ودائرية وEPR: عوامل مستخدم — ليس LCA معتمداً" data-aria-ar="LCA-lite ودائرية وEPR: عوامل مستخدم — ليس LCA معتمداً" data-aria-en="LCA-lite, circularity &amp; EPR: user factors — NOT certified LCA"></canvas>
+<div class="eq">avoided = Σ recovered_i·factor_i (user factors, partial boundary, NOT certified LCA)
+CI = 0.4·diversion + 0.3·capture + 0.2·recycledContent + 0.1·reuse (lab-defined) · EPR[currency/yr] = POM·fee[currency/t]·(1+ecoMod)</div></section>
+<section id="m10"><h2><span class="n">10</span><span data-ar="تحليل CSV صارم: كميات لكل سجل وتحويل" data-en="Strict CSV analysis: tonnes per record &amp; diversion">تحليل CSV صارم: كميات لكل سجل وتحويل</span></h2>
+<p class="lead"><span data-ar="الترويسة بالضبط: date,tonnes,diverted_tonnes. محلل صارم: تواريخ YYYY-MM-DD صالحة متصاعدة وفريدة، أرقام منتهية ≥ 0 و≤ 1,000,000,000 طن/سجل، ومحوَّل ≤ كلي، و7 صفوف على الأقل و5000 كحد أقصى؛ التواريخ ليست بالضرورة متتالية لذا المتوسطات لكل سجل/7 سجلات لا لكل يوم؛ أي صف فاسد يرفض الملف كله بسبب ثنائي اللغة — لا إصلاح صامت. العيّنة المدمجة اصطناعية SYNTHETIC وموسومة أينما ظهرت أو صُدّرت." data-en="Exact header: date,tonnes,diverted_tonnes. Strict parser: valid ascending unique YYYY-MM-DD dates, finite numbers ≥ 0 and ≤ 1,000,000,000 t/record, diverted ≤ tonnes, at least 7 rows and at most 5000; dates need not be consecutive so means are per record / 7-record, not per day; any bad row rejects the whole file with a bilingual reason — no silent fixes. The built-in sample is SYNTHETIC and labelled wherever shown or exported.">الترويسة بالضبط: date,tonnes,diverted_tonnes. محلل صارم: تواريخ YYYY-MM-DD صالحة متصاعدة وفريدة، أرقام منتهية ≥ 0 و≤ 1,000,000,000 طن/سجل، ومحوَّل ≤ كلي، و7 صفوف على الأقل و5000 كحد أقصى؛ التواريخ ليست بالضرورة متتالية لذا المتوسطات لكل سجل/7 سجلات لا لكل يوم؛ أي صف فاسد يرفض الملف كله بسبب ثنائي اللغة — لا إصلاح صامت. العيّنة المدمجة اصطناعية SYNTHETIC وموسومة أينما ظهرت أو صُدّرت.</span> <span class="tag"><span data-ar="عيّنة اصطناعية SYNTHETIC" data-en="SYNTHETIC sample">عيّنة اصطناعية SYNTHETIC</span></span></p>
+<label class="sr" for="csvText" data-ar="نص CSV" data-en="CSV text">نص CSV</label>
+<textarea class="csv" id="csvText" spellcheck="false"></textarea>
+<div style="margin-top:10px">
+<button class="btn" id="csvAnalyse" type="button" data-ar="حلّل CSV" data-en="Analyse CSV">حلّل CSV</button>
+<button class="btn ghost" id="csvSample" type="button" data-ar="استعد العيّنة الاصطناعية SYNTHETIC" data-en="Restore SYNTHETIC sample">استعد العيّنة الاصطناعية SYNTHETIC</button>
+<label class="btn ghost" for="csvFile"><span data-ar="اختر ملف CSV" data-en="Choose CSV file">اختر ملف CSV</span><input class="sr" type="file" id="csvFile" accept=".csv,text/csv"></label>
+</div>
+<div class="warn" id="csvStale" role="status"></div><div class="res" id="r10"></div><div class="warn" id="warn10" role="alert"></div>
+<canvas class="chart" id="chart10" role="img" aria-label="رسم سلسلة الكميات لكل سجل والمتوسط المتحرك 7 سجلات" data-aria-ar="رسم سلسلة الكميات لكل سجل والمتوسط المتحرك 7 سجلات" data-aria-en="Tonnes-per-record series and 7-record rolling average chart"></canvas>
+<div class="tblwrap"><table id="csvTable" aria-label="جدول CSV" data-aria-ar="جدول CSV" data-aria-en="CSV table"></table></div>
+<div class="eq">diversion% = 100·Σdiverted/Σtonnes · mean &amp; rolling7 [t/record] = per-record / last-7-record means (dates need not be consecutive) · regression: tonnes[t/day] vs days since first date — slope [t/day per day], intercept [t/day], R²</div>
+</section>
+<section id="refs"><h2><span class="n">§</span><span data-ar="معادلات ومراجع وحدود نموذج" data-en="Equations, references &amp; model limits">معادلات ومراجع وحدود نموذج</span></h2>
+<div class="eq">Generation M=P·g/1000 · MRF capture=recovered_target/target_in (Other excluded both sides) · Compost r=(T·nA−cA)/(cB−T·nB)
+AD CH₄=VS·BMP_user · Landfill life from geometric residual series · LFG Q=Σk·L₀·M·e^(−k·age)
+WtE P_net[MW_e]=P_th[MW_th]·η_boiler·η_turbine·(1−parasitic) · CI=0.4·div+0.3·capture+0.2·recycledContent+0.1·reuse (lab-defined)</div>
+<ul class="refs">
+<li>Tchobanoglous, G. &amp; Kreith, F. — <em>Handbook of Solid Waste Management</em> <span data-ar="(توليد، جمع، فرز، تسميد، مطامر)" data-en="(generation, collection, MRF, composting, landfills)">(توليد، جمع، فرز، تسميد، مطامر)</span>.</li>
+<li>US EPA — LandGEM (Landfill Gas Emissions Model) documentation <span data-ar="(اضمحلال درجة أولى k وL₀ — أسلوب فقط، هذا المختبر لا يشغّل LandGEM)" data-en="(first-order decay k and L₀ — style only; this lab does not run LandGEM)">(اضمحلال درجة أولى k وL₀ — أسلوب فقط، هذا المختبر لا يشغّل LandGEM)</span>.</li>
+<li>Haug, R. T. — <em>The Practical Handbook of Compost Engineering</em> <span data-ar="(C/N، رطوبة، تهوية)" data-en="(C/N, moisture, aeration)">(C/N، رطوبة، تهوية)</span>.</li>
+<li>Angelidaki, I. et al. — anaerobic digestion / BMP literature <span data-ar="(VS وBMP — قيم BMP هنا إدخال مستخدم)" data-en="(VS and BMP — BMP values here are user inputs)">(VS وBMP — قيم BMP هنا إدخال مستخدم)</span>.</li>
+<li>ISO 14040/14044 — LCA principles <span data-ar="(مرجع مفاهيمي فقط؛ قسم 9 ليس LCA معتمداً ولا يطابق ISO)" data-en="(conceptual reference only; Module 9 is not certified LCA and does not conform to ISO)">(مرجع مفاهيمي فقط؛ قسم 9 ليس LCA معتمداً ولا يطابق ISO)</span>.</li>
+<li>Christensen, T. H. (ed.) — <em>Solid Waste Technology and Management</em> <span data-ar="(اقتصاد دائري، EPR، تحويل لطاقة)" data-en="(circular economy, EPR, waste-to-energy)">(اقتصاد دائري، EPR، تحويل لطاقة)</span>.</li>
+</ul>
+<p class="lead"><strong><span data-ar="حدود النموذج:" data-en="Model limits:">حدود النموذج:</span></strong> <span data-ar="تعليمي فقط — ليس تصميم مطمر/ترخيصاً، ليس LCA معتمداً، ليس إنشاء. التركيب والأسعار وBMP وLHV وعوامل CO₂e وGWP كلها إدخال مستخدم لا قياسات؛ تهوية تسميد وهاضم وتسرب بطانة دارسي وراشح موازنة ماء نماذج مبسّطة موسومة؛ غاز مطمر بدفعات سنوية بلا قياس ميداني؛ مؤشر دائرية تعريف هذا المختبر فقط؛ عيّنة CSV اصطناعية SYNTHETIC. تحقق دائماً بمهندس مرخّص وبيانات مقاسة ومعايير محلية." data-en="Educational only — not landfill design/permitting, not certified LCA, not construction. Composition, prices, BMP, LHV, CO₂e factors and GWP are all user inputs, not measurements; compost aeration, digestate, Darcy liner leakage and water-balance leachate are labelled simplified models; landfill gas uses annual cohorts with no field measurement; the circularity index is this lab&#x27;s definition only; the CSV sample is SYNTHETIC. Always verify with a licensed engineer, measured data and local standards.">تعليمي فقط — ليس تصميم مطمر/ترخيصاً، ليس LCA معتمداً، ليس إنشاء. التركيب والأسعار وBMP وLHV وعوامل CO₂e وGWP كلها إدخال مستخدم لا قياسات؛ تهوية تسميد وهاضم وتسرب بطانة دارسي وراشح موازنة ماء نماذج مبسّطة موسومة؛ غاز مطمر بدفعات سنوية بلا قياس ميداني؛ مؤشر دائرية تعريف هذا المختبر فقط؛ عيّنة CSV اصطناعية SYNTHETIC. تحقق دائماً بمهندس مرخّص وبيانات مقاسة ومعايير محلية.</span></p>
+</section>
+<footer>
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada">المطور مرتضى / Developer Mortada</strong> · Developer: MURTAZA · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 71</p>
+<p><span data-ar="تواصل:" data-en="Contact:">تواصل:</span>
+<a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+<a href="tel:+17633422732">+17633422732</a> ·
+<a href="tel:+447576061496">+447576061496</a></p>
+<p class="lead" data-ar="تعليمي فقط — نماذج مبسّطة موسومة، عيّنة CSV اصطناعية SYNTHETIC." data-en="Educational only — simplified models labelled, CSV sample SYNTHETIC.">تعليمي فقط — نماذج مبسّطة موسومة، عيّنة CSV اصطناعية SYNTHETIC.</p>
+</footer>
+</div>
+<button id="sabBtn" type="button" aria-label="افتح صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI" data-aria-ar="صابونة AI" data-aria-en="Sabouna AI">
+<div class="sab-head"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" aria-label="أغلق صابونة AI" data-aria-ar="أغلق صابونة AI" data-aria-en="Close Sabouna AI">×</button></div>
+<div id="sabMsgs" role="log" aria-live="polite"></div>
+<div class="quick" id="sabQuick"></div>
+<div class="sab-in"><input id="sabInput" type="text" autocomplete="off" aria-label="اسأل صابونة AI"><button class="btn" id="sabSend" type="button" data-ar="أرسل" data-en="Send">أرسل</button></div>
+</div>
+<script>
+"use strict";
+var lang="ar";
+function T(ar,en){return lang==="ar"?ar:en;}
+function $(id){return document.getElementById(id);}
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return"—";if(d===undefined)d=2;
+ var str=Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+ if(x!==0&&Number(str.replace(/,/g,""))===0){var ax=Math.abs(x);
+  if(ax<1e-4)return Number(x).toExponential(3);
+  var dec=Math.min(12,Math.max(d,Math.ceil(-Math.log10(ax))+2));
+  str=Number(x).toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+ if(/^-0(\.0+)?$/.test(str))str=str.slice(1);return str;}
+/*PURE-START*/
+var FIELDS={"f1": [["pop", "السكان [نسمة]", "Population [capita]", 200000, 1, 100000000.0], ["genKg", "توليد الفرد [كغ/نسمة/يوم]", "Generation per capita [kg/capita/day]", 0.9, 0.01, 10], ["growthPct", "نمو سنوي [%]", "Annual growth [%]", 2, -10, 30], ["years", "سنوات تنبؤ [سنة]", "Forecast years [yr]", 15, 0, 100], ["diversionPct", "نسبة التحويل عن الطمر [%]", "Diversion from landfill [%]", 35, 0, 100], ["moisturePct", "رطوبة النفايات [% كتلة]", "Waste moisture [% by mass]", 45, 0, 95], ["densityKgM3", "كثافة سائبة [كغ/م³]", "Loose bulk density [kg/m³]", 250, 10, 2000], ["compOrg", "عضويات [%]", "Organics [%]", 45, 0, 100], ["compPaper", "ورق/كرتون [%]", "Paper/cardboard [%]", 15, 0, 100], ["compPlastic", "بلاستيك [%]", "Plastic [%]", 12, 0, 100], ["compGlass", "زجاج [%]", "Glass [%]", 6, 0, 100], ["compMetal", "معادن [%]", "Metals [%]", 4, 0, 100], ["compOther", "أخرى/متبقٍّ [%]", "Other/residual [%]", 18, 0, 100]], "f2": [["households", "عدد الأسر [أسرة]", "Households", 45000, 1, 100000000.0], ["containers", "عدد الحاويات", "Containers", 1200, 1, 10000000.0], ["containerM3", "حجم الحاوية [م³]", "Container volume [m³]", 1.1, 0.01, 100], ["fillPct", "امتلاء عند الجمع [%]", "Fill level at collection [%]", 80, 1, 100], ["truckCapT", "سعة الشاحنة [طن]", "Truck capacity [t]", 8, 0.1, 100], ["payloadPct", "استغلال الحمولة [%]", "Payload utilisation [%]", 85, 1, 100], ["tripsPerTruck", "رحلات/شاحنة/يوم", "Trips per truck per day", 3, 0.1, 50], ["routeKm", "طول الرحلة [كم]", "Route length per trip [km]", 45, 0, 5000], ["fuelL100", "استهلاك وقود [لتر/100كم]", "Fuel use [L/100 km]", 35, 0, 500], ["crewPerTruck", "طاقم/شاحنة [شخص]", "Crew per truck [people]", 3, 0, 50], ["shiftH", "ساعات الوردية [ساعة]", "Shift length [h]", 8, 0.1, 24], ["costTrip", "كلفة تشغيل/رحلة [وحدة عملة]", "Operating cost per trip [currency units]", 120, 0, 10000000.0], ["fuelPrice", "سعر الوقود [وحدة/لتر]", "Fuel price [currency/L]", 1, 0, 1000], ["wageH", "أجر الطاقم [وحدة/ساعة-شخص]", "Crew wage [currency/person-h]", 8, 0, 100000.0], ["trailerCapT", "سعة مقطورة النقل الوسيط [طن]", "Transfer trailer capacity [t]", 25, 0.1, 200], ["haulKm", "مسافة النقل الوسيط باتجاه واحد [كم]", "Transfer haul one-way [km]", 60, 0, 5000]], "f3": [["mrfInput", "دخول منشأة الفرز MRF [طن/يوم]", "MRF input [t/day]", 90, 0, 1000000.0], ["recOrg", "استخلاص عضويات [%]", "Organics recovery [%]", 70, 0, 100], ["recPaper", "استخلاص ورق [%]", "Paper recovery [%]", 80, 0, 100], ["recPlastic", "استخلاص بلاستيك [%]", "Plastic recovery [%]", 65, 0, 100], ["recGlass", "استخلاص زجاج [%]", "Glass recovery [%]", 85, 0, 100], ["recMetal", "استخلاص معادن [%]", "Metals recovery [%]", 90, 0, 100], ["recOther", "استخلاص أخرى [%]", "Other recovery [%]", 5, 0, 100], ["priceOrg", "سعر عضويات [وحدة/طن]", "Organics price [currency/t]", 15, -1000000.0, 1000000.0], ["pricePaper", "سعر ورق [وحدة/طن]", "Paper price [currency/t]", 80, -1000000.0, 1000000.0], ["pricePlastic", "سعر بلاستيك [وحدة/طن]", "Plastic price [currency/t]", 180, -1000000.0, 1000000.0], ["priceGlass", "سعر زجاج [وحدة/طن]", "Glass price [currency/t]", 25, -1000000.0, 1000000.0], ["priceMetal", "سعر معادن [وحدة/طن]", "Metals price [currency/t]", 450, -1000000.0, 1000000.0], ["priceOther", "سعر أخرى [وحدة/طن]", "Other price [currency/t]", 0, -1000000.0, 1000000.0]], "f4": [["feedA", "مادة A رطبة [طن/يوم] (مثال: مخلفات طعام)", "Feedstock A wet [t/day] (e.g. food waste)", 40, 0.001, 1000000.0], ["moistA", "رطوبة A [%]", "A moisture [%]", 70, 0, 99], ["carbonA", "كربون A [% من المادة الجافة]", "A carbon [% of dry matter]", 45, 0, 100], ["nitrogenA", "نيتروجين A [% من المادة الجافة]", "A nitrogen [% of dry matter]", 3, 0, 100], ["moistB", "رطوبة B [%] (مادة مالئة/ bulking)", "B moisture [%] (bulking agent)", 20, 0, 99], ["carbonB", "كربون B [% من المادة الجافة]", "B carbon [% of dry matter]", 50, 0, 100], ["nitrogenB", "نيتروجين B [% من المادة الجافة]", "B nitrogen [% of dry matter]", 0.6, 0, 100], ["targetCN", "C/N هدف [−]", "Target C/N [−]", 30, 1, 200], ["vsPct", "مواد متطايرة VS [% من الجاف]", "Volatile solids [% of dry]", 80, 0, 100], ["degrPct", "تحلل VS أثناء التسميد [%]", "VS degraded during composting [%]", 50, 0, 100], ["o2Factor", "طلب O₂ [كغ O₂/كغ VS متحلل] — مبسّط", "O₂ demand [kg O₂/kg VS degraded] — simplified", 1.2, 0, 10], ["airUtilPct", "استغلال أكسجين الهواء المنفوخ [%] — مبسّط", "Blown-air oxygen utilisation [%] — simplified", 20, 0.1, 100], ["bulkDensity", "كثافة خليط سائبة [كغ/م³]", "Mix bulk density [kg/m³]", 550, 10, 2000], ["pileH", "ارتفاع الكومة/المصفوفة [م]", "Pile/windrow height [m]", 2, 0.1, 20], ["retentionD", "زمن بقاء نشط [يوم]", "Active retention [days]", 45, 0, 1000], ["aisleFactor", "عامل ممرات/مساحة إضافية [−]", "Aisle/extra-area factor [−]", 1.5, 1, 10], ["massRedPct", "انخفاض كتلة كلي [%]", "Overall mass reduction [%]", 45, 0, 95]], "f5": [["adFeed", "تغذية هضم لاهوائي [طن/يوم]", "Anaerobic digestion feed [t/day]", 50, 0, 1000000.0], ["tsPct", "مواد صلبة كلية TS [%]", "Total solids TS [%]", 25, 0.1, 100], ["vsTsPct", "VS [% من TS]", "VS [% of TS]", 85, 0, 100], ["bmp", "BMP [م³ CH₄/طن VS] — إدخال مستخدم", "BMP [m³ CH₄/t VS] — user input", 350, 0, 2000], ["ch4FracPct", "CH₄ في الغاز الحيوي [%]", "CH₄ in biogas [%]", 60, 1, 100], ["chpElecPct", "كفاءة CHP كهربائية [%]", "CHP electrical efficiency [%]", 38, 0, 100], ["chpHeatPct", "كفاءة CHP حرارية [%]", "CHP thermal efficiency [%]", 45, 0, 100], ["parasiticPct", "استهلاك ذاتي [% من الكهرباء]", "Parasitic load [% of electricity]", 10, 0, 100], ["vsDestPct", "تدمير VS [%]", "VS destruction [%]", 60, 0, 100]], "f6": [["lfAreaHa", "مساحة مطمر كلية [هكتار]", "Total landfill area [ha]", 20, 0.01, 1000000.0], ["lfDepth", "عمق نفايات متوسط [م]", "Average waste depth [m]", 25, 0.1, 500], ["usablePct", "جزء قابل للاستخدام من الحجم [%]", "Usable fraction of volume [%]", 75, 1, 100], ["compactDensity", "كثافة دمك في المكان [طن/م³]", "In-place compaction density [t/m³]", 0.85, 0.05, 3], ["coverRatioPct", "حجم غطاء/حجم نفايات [%]", "Cover volume / waste volume [%]", 15, 0, 200], ["linerK", "نفاذية بطانة مكافئة k [م/ث] — دارسي مبسّط", "Equivalent liner permeability k [m/s] — simplified Darcy", 1e-09, 0, 0.0001], ["linerThick", "سمك بطانة [م]", "Liner thickness [m]", 0.6, 0.001, 10], ["leachHead", "رأس راشح فوق البطانة [م]", "Leachate head on liner [m]", 0.3, 0, 10], ["rainMm", "مطر سنوي [مم/سنة]", "Annual rainfall [mm/yr]", 600, 0, 10000], ["runoffPct", "جريان سطحي [% من المطر]", "Runoff [% of rainfall]", 30, 0, 100], ["etPct", "تبخر-نتح [% من المطر]", "Evapotranspiration [% of rainfall]", 45, 0, 100], ["activePct", "مساحة نشطة [% من الكلية]", "Active area [% of total]", 40, 0, 100], ["pondDays", "أيام خزن راشح للبركة [يوم]", "Leachate pond storage [days]", 30, 0, 1000]], "f7": [["cohortTyr", "نفايات توضع سنوياً لكل دفعة [طن/سنة]", "Waste placed per annual cohort [t/yr]", 50000, 0, 1000000000.0], ["cohortYears", "عدد دفعات سنوية [عدد صحيح]", "Number of annual cohorts [integer]", 20, 1, 200], ["kDecay", "ثابت اضمحلال k [١/سنة]", "Decay constant k [1/yr]", 0.05, 0, 2], ["L0", "إمكان توليد ميثان L₀ [م³ CH₄/طن]", "Methane generation potential L₀ [m³ CH₄/t]", 100, 0, 1000], ["ch4InLfgPct", "CH₄ في غاز المطمر [%]", "CH₄ in landfill gas [%]", 50, 1, 100], ["collectEffPct", "كفاءة جمع الغاز [%]", "Gas collection efficiency [%]", 75, 0, 100], ["oxidPct", "أكسدة غطاء للغير مجموع [%]", "Cover oxidation of uncollected [%]", 10, 0, 100], ["gwp", "GWP للميثان [−] — إدخال مستخدم، أفق زمني يختاره", "Methane GWP [−] — user input, user-chosen horizon", 28, 0, 200], ["lfgElecEffPct", "كفاءة كهرباء من CH₄ مجموع [%]", "Electricity efficiency from captured CH₄ [%]", 35, 0, 100]], "f8": [["wteFeed", "تغذية تحويل نفايات لطاقة [طن/يوم]", "Waste-to-energy feed [t/day]", 120, 0, 1000000.0], ["lhvOrg", "LHV عضويات [MJ/كغ] — إدخال مستخدم", "Organics LHV [MJ/kg] — user input", 4, 0, 60], ["lhvPaper", "LHV ورق [MJ/كغ]", "Paper LHV [MJ/kg]", 13, 0, 60], ["lhvPlastic", "LHV بلاستيك [MJ/كغ]", "Plastic LHV [MJ/kg]", 32, 0, 60], ["lhvGlass", "LHV زجاج [MJ/كغ]", "Glass LHV [MJ/kg]", 0, 0, 60], ["lhvMetal", "LHV معادن [MJ/كغ]", "Metals LHV [MJ/kg]", 0, 0, 60], ["lhvOther", "LHV أخرى [MJ/كغ]", "Other LHV [MJ/kg]", 9, 0, 60], ["boilerPct", "كفاءة غلاية [%]", "Boiler efficiency [%]", 85, 0, 100], ["turbinePct", "كفاءة توربين/دورة [% من البخار]", "Turbine/cycle efficiency [% of steam]", 28, 0, 100], ["wteParasiticPct", "استهلاك ذاتي [%]", "Parasitic load [%]", 12, 0, 100], ["ashPct", "رماد [% من التغذية]", "Ash [% of feed]", 22, 0, 100], ["availPct", "توفر سنوي [%]", "Annual availability [%]", 85, 0, 100], ["fossilCo2KgT", "CO₂ أحفوري [كغ/طن تغذية] — عامل مستخدم", "Fossil CO₂ [kg/t feed] — user factor", 350, 0, 5000]], "f9": [["avoidOrg", "CO₂e متجنَّب عضويات [طن/طن] — عامل مستخدم", "Avoided CO₂e organics [t/t] — user factor", 0.2, -50, 50], ["avoidPaper", "CO₂e متجنَّب ورق [طن/طن]", "Avoided CO₂e paper [t/t]", 0.9, -50, 50], ["avoidPlastic", "CO₂e متجنَّب بلاستيك [طن/طن]", "Avoided CO₂e plastic [t/t]", 1.5, -50, 50], ["avoidGlass", "CO₂e متجنَّب زجاج [طن/طن]", "Avoided CO₂e glass [t/t]", 0.3, -50, 50], ["avoidMetal", "CO₂e متجنَّب معادن [طن/طن]", "Avoided CO₂e metals [t/t]", 4, -50, 50], ["avoidOther", "CO₂e متجنَّب أخرى [طن/طن]", "Avoided CO₂e other [t/t]", 0, -50, 50], ["recycledContentPct", "محتوى معاد تدويره بالمنتجات [%]", "Recycled content in products [%]", 25, 0, 100], ["reusePct", "نسبة إعادة استخدام [%]", "Reuse rate [%]", 5, 0, 100], ["pomTyr", "منتجات مطروحة بالسوق [طن/سنة]", "Placed on market [t/yr]", 30000, 0, 1000000000.0], ["eprFeeT", "رسم EPR أساسي [وحدة/طن]", "Base EPR fee [currency/t]", 12, 0, 1000000.0], ["ecoModPct", "تعديل بيئي للرسم [%] سالب=خصم", "Eco-modulation [%] negative = discount", -10, -90, 500], ["dieselCo2KgL", "CO₂ ديزل [كغ/لتر] — عامل مستخدم", "Diesel CO₂ [kg/L] — user factor", 2.68, 0, 20]]};
+var STREAMS=["Org","Paper","Plastic","Glass","Metal","Other"];
+function fieldDefs(){var out=[];for(var k in FIELDS)FIELDS[k].forEach(function(f){out.push(f);});return out;}
+function validate(s){var bad=[];fieldDefs().forEach(function(f){var v=s[f[0]];if(typeof v!=="number"||!isFinite(v)||v<f[4]||v>f[5])bad.push(f);});return bad;}
+function compSum(s){return STREAMS.reduce(function(a,k){return a+s["comp"+k];},0);}
+function compute(s){
+ var R={};
+ /* 1 generation */
+ var gen=s.pop*s.genKg/1000, futurePop=s.pop*Math.pow(1+s.growthPct/100,s.years);
+ var futureGen=futurePop*s.genKg/1000, diverted=gen*s.diversionPct/100, residual=gen-diverted;
+ var streams={};STREAMS.forEach(function(k){streams[k]=gen*s["comp"+k]/100;});
+ R.m1={gen:gen,genYr:gen*365,futurePop:futurePop,futureGen:futureGen,futureGenYr:futureGen*365,
+  diverted:diverted,residual:residual,residualYr:residual*365,streams:streams,compSum:compSum(s),
+  dry:gen*(1-s.moisturePct/100),water:gen*s.moisturePct/100,volume:gen*1000/s.densityKgM3,
+  perHouseholdKgDay:s.pop>0?gen*1000/(s.households||1):null};
+ /* 2 collection */
+ var payload=s.truckCapT*s.payloadPct/100;
+ var trips=gen>0?Math.ceil(gen/payload):0;
+ var trucks=trips>0?Math.ceil(trips/s.tripsPerTruck):0;
+ var fuel=trips*s.routeKm*s.fuelL100/100;
+ var crewH=trucks*s.crewPerTruck*s.shiftH;
+ var costTrips=trips*s.costTrip,costFuel=fuel*s.fuelPrice,costCrew=crewH*s.wageH;
+ var totalCost=costTrips+costFuel+costCrew;
+ var contCap=s.containers*s.containerM3*(s.fillPct/100)*s.densityKgM3/1000;
+ var trailerLoads=gen>0?Math.ceil(gen/s.trailerCapT):0;
+ R.m2={payload:payload,trips:trips,trucks:trucks,fuel:fuel,crewH:crewH,costTrips:costTrips,costFuel:costFuel,
+  costCrew:costCrew,totalCost:totalCost,costPerT:gen>0?totalCost/gen:null,
+  costPerHouseholdYr:s.households>0?totalCost*365/s.households:null,
+  contCap:contCap,householdsPerContainer:s.households/s.containers,
+  containerRounds:contCap>0?gen/contCap:null,trailerLoads:trailerLoads,
+  haulKmDay:trailerLoads*2*s.haulKm,routeKmDay:trips*s.routeKm};
+ /* 3 MRF */
+ var rec={},residueIn={},revenue=0,recoveredTotal=0,targetIn=0,recoveredTarget=0;
+ STREAMS.forEach(function(k){var inn=s.mrfInput*s["comp"+k]/100;rec[k]=inn*s["rec"+k]/100;
+  residueIn[k]=inn-rec[k];revenue+=rec[k]*s["price"+k];recoveredTotal+=rec[k];
+  if(k!=="Other"){targetIn+=inn;recoveredTarget+=rec[k];}});
+ R.m3={recovered:rec,residueByStream:residueIn,recoveredTotal:recoveredTotal,
+  recoveredTarget:recoveredTarget,
+  residue:s.mrfInput-recoveredTotal,yieldPct:s.mrfInput>0?100*recoveredTotal/s.mrfInput:null,
+  capturePct:targetIn>0?100*recoveredTarget/targetIn:null,revenue:revenue,
+  revenuePerTInput:s.mrfInput>0?revenue/s.mrfInput:null,targetIn:targetIn};
+ /* 4 composting */
+ var cA=(1-s.moistA/100)*s.carbonA/100,nA=(1-s.moistA/100)*s.nitrogenA/100;
+ var cB=(1-s.moistB/100)*s.carbonB/100,nB=(1-s.moistB/100)*s.nitrogenB/100;
+ var denom=cB-s.targetCN*nB, numer=s.targetCN*nA-cA, ratio=null, compostOk=false;
+ var anyRatio=false, undefinedCN=false, EPS_CN=1e-9;
+ if(nA<=0&&nB<=0){undefinedCN=true;} /* no nitrogen anywhere: C/N undefined, scoped to Module 4 */
+ else if(Math.abs(denom)<=EPS_CN&&Math.abs(numer)<=EPS_CN){
+  /* both feedstocks already at target C/N (or inert A with B at target): any ratio works */
+  if(nA>0){ratio=0;compostOk=true;anyRatio=true;}
+  else if(cA<=EPS_CN&&nB>0){ratio=1;compostOk=true;anyRatio=true;}
+  else undefinedCN=true;}
+ else if(Math.abs(denom)>EPS_CN){var r=numer/denom;
+  if(isFinite(r)&&r>=0&&(nA+r*nB)>0){ratio=r;compostOk=true;}
+  else if(nA<=0&&cA<=EPS_CN)undefinedCN=true;}
+ var feedB=compostOk?s.feedA*ratio:null,totalFeed=compostOk?s.feedA+feedB:null;
+ var dryMass=compostOk?s.feedA*(1-s.moistA/100)+feedB*(1-s.moistB/100):null;
+ var mixMoisture=compostOk?100*(s.feedA*s.moistA/100+feedB*s.moistB/100)/totalFeed:null;
+ var mixDen=compostOk?s.feedA*nA+feedB*nB:null;
+ var mixCN=(compostOk&&mixDen>0)?(s.feedA*cA+feedB*cB)/mixDen:null;
+ if(compostOk&&mixCN===null){compostOk=false;undefinedCN=true;}
+ var o2=compostOk?dryMass*(s.vsPct/100)*(s.degrPct/100)*s.o2Factor:null; /* t O2/day equivalent */
+ var airM3Day=compostOk?(o2*1000)/(0.232*1.2*(s.airUtilPct/100)):null;
+ var dailyVol=compostOk?totalFeed*1000/s.bulkDensity:null;
+ var activeVol=compostOk?dailyVol*s.retentionD:null;
+ var area=compostOk?activeVol/s.pileH*s.aisleFactor:null;
+ R.m4={ok:compostOk,anyRatio:anyRatio,undefinedCN:undefinedCN,ratio:compostOk?ratio:null,feedB:compostOk?feedB:null,totalFeed:compostOk?totalFeed:null,dryMass:compostOk?dryMass:null,mixMoisture:compostOk?mixMoisture:null,
+  mixCN:mixCN,cnA:nA>0?cA/nA:null,cnB:nB>0?cB/nB:null,o2TDay:o2,airM3Day:airM3Day,
+  airM3s:airM3Day===null?null:airM3Day/86400,dailyVol:dailyVol,activeVol:activeVol,area:area,
+  output:compostOk?totalFeed*(1-s.massRedPct/100):null,
+  massLoss:compostOk?totalFeed*s.massRedPct/100:null};
+ /* 5 AD */
+ var ts=s.adFeed*s.tsPct/100,vs=ts*s.vsTsPct/100,ch4=vs*s.bmp,biogas=ch4/(s.ch4FracPct/100);
+ var elecGross=ch4*9.97*s.chpElecPct/100,elecNet=elecGross*(1-s.parasiticPct/100);
+ var heat=ch4*9.97*s.chpHeatPct/100;
+ R.m5={ts:ts,vs:vs,ch4:ch4,biogas:biogas,elecGrossKwh:elecGross,elecNetKwh:elecNet,
+  elecNetMwh:elecNet/1000,avgMW:elecNet/24000,heatKwh:heat,
+  biogasPerTFeed:s.adFeed>0?biogas/s.adFeed:null,
+  digestate:s.adFeed-vs*s.vsDestPct/100,vsDestroyed:vs*s.vsDestPct/100};
+ /* 6 landfill */
+ var areaM2=s.lfAreaHa*10000,grossVol=areaM2*s.lfDepth,usableVol=grossVol*s.usablePct/100;
+ var wasteVol=usableVol/(1+s.coverRatioPct/100),coverVol=usableVol-wasteVol;
+ var capacityT=wasteVol*s.compactDensity,annualResidual=residual*365,g=s.growthPct/100;
+ var life=null,neverFills=false;
+ if(annualResidual<=0){neverFills=true;}
+ else if(Math.abs(g)<1e-12){life=capacityT/annualResidual;}
+ else{var arg=1+capacityT*g/annualResidual;
+  if(arg<=0){neverFills=true;}else{life=Math.log(arg)/Math.log(1+g);}}
+ var grad=(s.leachHead+s.linerThick)/s.linerThick;
+ var leakM3Day=s.linerK*grad*areaM2*86400;
+ var infilFrac=1-s.runoffPct/100-s.etPct/100;
+ var leachateYr=infilFrac>=0?(s.rainMm/1000)*infilFrac*areaM2*s.activePct/100:null;
+ R.m6={areaM2:areaM2,grossVol:grossVol,usableVol:usableVol,wasteVol:wasteVol,coverVol:coverVol,
+  capacityT:capacityT,annualResidual:annualResidual,life:life,neverFills:neverFills,
+  gradient:grad,leakM3Day:leakM3Day,leakLDay:leakM3Day*1000,infilFrac:infilFrac,
+  leachateM3Yr:leachateYr,leachateM3Day:leachateYr===null?null:leachateYr/365,
+  pondVol:leachateYr===null?null:leachateYr/365*s.pondDays};
+ /* 7 landfill gas cohorts */
+ var nCoh=s.cohortYears,qCh4=0,placed=0; /* integer validated in update() — never silently rounded */
+ for(var i=0;i<nCoh;i++){var age=i+0.5;qCh4+=s.kDecay*s.L0*s.cohortTyr*Math.exp(-s.kDecay*age);placed+=s.cohortTyr;}
+ var captured=qCh4*s.collectEffPct/100,uncollected=qCh4-captured;
+ var fugitive=uncollected*(1-s.oxidPct/100);
+ var fugitiveT=fugitive*0.717/1000;
+ R.m7={cohorts:nCoh,placed:placed,qCh4Yr:qCh4,qCh4Day:qCh4/365,qLfgYr:qCh4/(s.ch4InLfgPct/100),
+  capturedYr:captured,uncollectedYr:uncollected,fugitiveYr:fugitive,fugitiveT:fugitiveT,
+  co2eYr:fugitiveT*s.gwp,elecMwhYr:captured*9.97*s.lfgElecEffPct/100/1000,
+  avgMW:captured*9.97*s.lfgElecEffPct/100/1000/8760};
+ /* 8 WtE */
+ var lhvMix=0;STREAMS.forEach(function(k){lhvMix+=s["comp"+k]*s["lhv"+k]/100;});
+ var pTh=s.wteFeed*1000*lhvMix/86400;
+ var pGross=pTh*s.boilerPct/100*s.turbinePct/100;
+ var pNet=pGross*(1-s.wteParasiticPct/100);
+ R.m8={lhvMix:lhvMix,pTh:pTh,pGross:pGross,pNet:pNet,mwhDay:pNet*24,
+  mwhYr:pNet*8760*s.availPct/100,ash:s.wteFeed*s.ashPct/100,
+  fossilCo2TDay:s.wteFeed*s.fossilCo2KgT/1000,
+  kwhPerT:s.wteFeed>0?pNet*24000/s.wteFeed:null};
+ /* 9 LCA-lite / circularity / EPR */
+ var avoidedBy={},avoided=0;
+ STREAMS.forEach(function(k){avoidedBy[k]=R.m3.recovered[k]*s["avoid"+k];avoided+=avoidedBy[k];});
+ var ci=R.m3.capturePct===null?null:0.4*s.diversionPct+0.3*R.m3.capturePct+0.2*s.recycledContentPct+0.1*s.reusePct;
+ var fuelCo2TDay=R.m2.fuel*s.dieselCo2KgL/1000;
+ var fugitiveCo2eDay=R.m7.co2eYr/365;
+ R.m9={avoidedBy:avoidedBy,avoidedTDay:avoided,avoidedTYr:avoided*365,circularity:ci,
+  fuelCo2TDay:fuelCo2TDay,fugitiveCo2eDay:fugitiveCo2eDay,
+  netPartialTDay:avoided-fuelCo2TDay-fugitiveCo2eDay,
+  eprFeeYr:s.pomTyr*s.eprFeeT*(1+s.ecoModPct/100),
+  eprPerCapita:s.pop>0?s.pomTyr*s.eprFeeT*(1+s.ecoModPct/100)/s.pop:null};
+ return R;
+}
+var SAMPLE_CSV="date,tonnes,diverted_tonnes\n2026-12-01,172.4,58.1\n2026-12-02,178.9,61.3\n2026-12-03,181.2,63.0\n2026-12-04,175.6,60.2\n2026-12-05,186.3,66.8\n2026-12-06,190.1,69.4\n2026-12-07,184.7,65.9\n2026-12-08,179.8,64.1\n2026-12-09,183.5,67.2\n2026-12-10,188.2,70.5\n2026-12-11,192.6,73.1\n2026-12-12,189.4,71.8\n2026-12-13,195.0,75.6\n2026-12-14,198.3,78.2";
+function parseCsv(text){
+ function err(ar,en){return{errorAr:ar,errorEn:en};}
+ if(typeof text!=="string")return err("لا نص CSV.","No CSV text.");
+ var t=text.replace(/^\uFEFF/,"");
+ var lines=t.split(/\r\n|\r|\n/);
+ while(lines.length&&lines[lines.length-1]==="")lines.pop();
+ if(lines.length<2)return err("CSV فارغ أو بلا صفوف بيانات.","CSV is empty or has no data rows.");
+ if(lines[0].trim()!=="date,tonnes,diverted_tonnes")
+  return err("الترويسة يجب أن تكون بالضبط date,tonnes,diverted_tonnes — وجدنا: "+lines[0],
+             "Header must be exactly date,tonnes,diverted_tonnes — found: "+lines[0]);
+ var rows=[],prev=null;
+ for(var i=1;i<lines.length;i++){
+  var line=lines[i];
+  if(line.trim()==="")return err("سطر فارغ داخل الملف عند السطر "+(i+1)+".","Blank line inside file at line "+(i+1)+".");
+  var parts=line.split(",");
+  if(parts.length!==3)return err("السطر "+(i+1)+" يجب أن يحوي 3 حقول بالضبط.","Line "+(i+1)+" must have exactly 3 fields.");
+  var dateStr=parts[0].trim(),tonStr=parts[1].trim(),divStr=parts[2].trim();
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if(!m)return err("تاريخ غير صالح بالسطر "+(i+1)+": "+dateStr+" (المطلوب YYYY-MM-DD).","Invalid date at line "+(i+1)+": "+dateStr+" (YYYY-MM-DD required).");
+  var y=+m[1],mo=+m[2],d=+m[3],dt=new Date(0);
+  dt.setUTCFullYear(y,mo-1,d);dt.setUTCHours(0,0,0,0); /* setUTCFullYear keeps years 0001-0099 literal */
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)
+   return err("تاريخ تقويمي غير موجود بالسطر "+(i+1)+": "+dateStr+".","Nonexistent calendar date at line "+(i+1)+": "+dateStr+".");
+  if(prev!==null&&dt.getTime()<=prev)
+   return err("التواريخ يجب أن تكون متصاعدة وفريدة — كُسرت عند السطر "+(i+1)+" ("+dateStr+").","Dates must be strictly ascending and unique — broken at line "+(i+1)+" ("+dateStr+").");
+  prev=dt.getTime();
+  var numRe=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+  if(!numRe.test(tonStr)||!numRe.test(divStr))
+   return err("رقم غير صالح بالسطر "+(i+1)+".","Invalid number at line "+(i+1)+".");
+  var tonnes=Number(tonStr),diverted=Number(divStr);
+  if(!isFinite(tonnes)||!isFinite(diverted))
+   return err("رقم غير منتهٍ بالسطر "+(i+1)+".","Non-finite number at line "+(i+1)+".");
+  if(tonnes<0||diverted<0)
+   return err("القيم يجب أن تكون ≥ 0 — السطر "+(i+1)+".","Values must be ≥ 0 — line "+(i+1)+".");
+  if(tonnes>1e9||diverted>1e9)
+   return err("القيم يجب أن تكون ≤ 1,000,000,000 طن لكل سجل — السطر "+(i+1)+" مرفوض صراحة (حد سلامة ضد قيم غير منتهية).","Values must be ≤ 1,000,000,000 t per record — line "+(i+1)+" explicitly rejected (sanity cap against non-finite results).");
+  if(diverted>tonnes)
+   return err("المحوَّل أكبر من الكلي بالسطر "+(i+1)+" — مرفوض بلا إصلاح صامت.","Diverted exceeds tonnes at line "+(i+1)+" — rejected with no silent fix.");
+  rows.push({date:dateStr,time:dt.getTime(),tonnes:tonnes,diverted:diverted});
+ }
+ if(rows.length<7)return err("يلزم 7 صفوف بيانات على الأقل للمتوسط المتحرك — وجدنا "+rows.length+".","At least 7 data rows are required for the rolling average — found "+rows.length+".");
+ if(rows.length>5000)return err("الحد الأقصى 5000 صف — وجدنا "+rows.length+".","Maximum 5000 rows — found "+rows.length+".");
+ return{rows:rows};
+}
+function analyseCsvRows(rows){
+ var n=rows.length,sumT=0,sumD=0;
+ rows.forEach(function(r){sumT+=r.tonnes;sumD+=r.diverted;});
+ var rolling=[];
+ for(var i=0;i<n;i++){if(i<6){rolling.push(null);}else{var st=0,sd=0;
+  for(var j=i-6;j<=i;j++){st+=rows[j].tonnes;sd+=rows[j].diverted;}
+  rolling.push({tonnes:st/7,diverted:sd/7,diversionPct:st>0?100*sd/st:null});}}
+ var x0=rows[0].time,sx=0,sy=0,sxx=0,sxy=0,syy=0;
+ rows.forEach(function(r){var x=(r.time-x0)/86400000,y=r.tonnes;sx+=x;sy+=y;sxx+=x*x;sxy+=x*y;syy+=y*y;});
+ var denom=n*sxx-sx*sx,slope=denom!==0?(n*sxy-sx*sy)/denom:null;
+ var intercept=slope===null?null:(sy-slope*sx)/n;
+ var ssTot=syy-sy*sy/n,r2=null;
+ if(slope!==null&&ssTot>0){var ssRes=0;rows.forEach(function(r){var x=(r.time-x0)/86400000;
+  var pred=intercept+slope*x;ssRes+=(r.tonnes-pred)*(r.tonnes-pred);});r2=1-ssRes/ssTot;}
+ var last=rolling[n-1];
+ return{n:n,sumT:sumT,sumD:sumD,meanT:sumT/n,meanD:sumD/n,
+  diversionPct:sumT>0?100*sumD/sumT:null,rolling:rolling,
+  lastRollingT:last?last.tonnes:null,lastRollingDivPct:last?last.diversionPct:null,
+  slope:slope,intercept:intercept,r2:r2,
+  firstDate:rows[0].date,lastDate:rows[n-1].date};
+}
+/*PURE-END*/
+
+</script>
+<script>
+var lastR=null,lastS=null,csvStats=null,csvRows=null,csvError=null,csvSource="synthetic",exportMsg=null;
+var eventEntries=[];
+function renderEventLog(){var el=$("eventLog");if(!el)return;el.innerHTML="";
+ eventEntries.slice(0,30).forEach(function(e){var d=document.createElement("div");
+  d.textContent=e.time.toLocaleTimeString("en-GB")+" — "+T(e.ar,e.en);el.appendChild(d);});}
+function logEvent(ar,en){eventEntries.unshift({time:new Date(),ar:ar,en:en});renderEventLog();}
+function setExportStatus(ar,en){exportMsg=(ar===null?null:{ar:ar,en:en});
+ $("exportStatus").textContent=exportMsg?T(exportMsg.ar,exportMsg.en):"";}
+function buildFields(){for(var sec in FIELDS){var host=$(sec);if(!host)continue;host.innerHTML="";
+ FIELDS[sec].forEach(function(f){var wrap=document.createElement("div");wrap.className="f";
+  var lab=document.createElement("label");lab.htmlFor="in_"+f[0];
+  lab.setAttribute("data-ar",f[1]);lab.setAttribute("data-en",f[2]);lab.textContent=T(f[1],f[2]);
+  var inp=document.createElement("input");inp.type="number";inp.id="in_"+f[0];
+  inp.setAttribute("data-k",f[0]);inp.value=f[3];inp.step="any";inp.inputMode="decimal";
+  inp.addEventListener("input",update);
+  wrap.appendChild(lab);wrap.appendChild(inp);host.appendChild(wrap);});}}
+function readState(){var s={};document.querySelectorAll("[data-k]").forEach(function(el){
+ var v=el.value.trim()===""?NaN:Number(el.value);s[el.getAttribute("data-k")]=v;});return s;}
+function escHtml(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function rows(id,list){$(id).innerHTML=list.map(function(r){
+ var val=(r[2]===null||r[2]===undefined)?"—":(typeof r[2]==="string"?escHtml(r[2]):fmt(r[2],r[4]===undefined?2:r[4]));
+ return '<div class="rrow"><div class="rl">'+escHtml(T(r[0],r[1]))+'</div><div class="rv">'+val+
+  (r[3]?' <small>'+escHtml(r[3])+'</small>':"")+"</div></div>";}).join("");}
+function warn(id,msgs){var el=$(id);if(!el)return;
+ if(msgs.length){el.textContent="⚠ "+msgs.join(" · ");el.classList.add("on");}
+ else{el.textContent="";el.classList.remove("on");}}
+function streamNames(){return{Org:T("عضويات","Organics"),Paper:T("ورق","Paper"),Plastic:T("بلاستيك","Plastic"),
+ Glass:T("زجاج","Glass"),Metal:T("معادن","Metals"),Other:T("أخرى","Other")};}
+function kpiDefs(R){return[
+ [T("توليد يومي","Daily generation"),R.m1.gen,"t/day",2],
+ [T("متبقٍّ للطمر","Residual to landfill"),R.m1.residual,"t/day",2],
+ [T("نسبة التحويل","Diversion rate"),lastS?lastS.diversionPct:null,"%",1],
+ [T("توليد مستقبلي","Future generation"),R.m1.futureGen,"t/day",2],
+ [T("كلفة جمع/طن","Collection cost/t"),R.m2.costPerT,T("عملة/طن","currency/t"),2],
+ [T("مستخلَص MRF","MRF recovered"),R.m3.recoveredTotal,"t/day",2],
+ [T("إيراد MRF يومي","MRF revenue/day"),R.m3.revenue,T("عملة/يوم","currency/day"),2],
+ [T("نسبة خلط تسميد B/A","Compost mix B/A"),R.m4.ratio,"kg/kg",3],
+ [T("كهرباء هضم صافية","AD net electricity"),R.m5.elecNetMwh,"MWh_e/day",2],
+ [T("عمر مطمر","Landfill life"),R.m6.life,T("سنة","yr"),1],
+ [T("ميثان غاز مطمر","Landfill-gas CH₄"),R.m7.qCh4Day,"m³/day",0],
+ [T("قدرة WtE صافية","WtE net power"),R.m8.pNet,"MW_e",2],
+ [T("CO₂e متجنَّب (عوامل مستخدم)","Avoided CO₂e (user factors)"),R.m9.avoidedTDay,"t/day",2],
+ [T("مؤشر دائرية (تعريف المختبر)","Circularity index (lab-defined)"),R.m9.circularity,"/100",1]];}
+function kpiNames(){return[T("توليد يومي","Daily generation"),T("متبقٍّ للطمر","Residual to landfill"),
+ T("نسبة التحويل","Diversion rate"),T("توليد مستقبلي","Future generation"),T("كلفة جمع/طن","Collection cost/t"),
+ T("مستخلَص MRF","MRF recovered"),T("إيراد MRF يومي","MRF revenue/day"),T("نسبة خلط تسميد B/A","Compost mix B/A"),
+ T("كهرباء هضم صافية","AD net electricity"),T("عمر مطمر","Landfill life"),T("ميثان غاز مطمر","Landfill-gas CH₄"),
+ T("قدرة WtE صافية","WtE net power"),T("CO₂e متجنَّب (عوامل مستخدم)","Avoided CO₂e (user factors)"),
+ T("مؤشر دائرية (تعريف المختبر)","Circularity index (lab-defined)")];}
+function renderKpis(R){var defs=kpiDefs(R);
+ $("kpiGrid").innerHTML=defs.map(function(d){
+  return '<div class="kpi"><div class="kl">'+escHtml(d[0])+'</div><div class="kv">'+fmt(d[1],d[3])+
+   '</div><div class="ku">'+escHtml(d[2])+"</div></div>";}).join("");}
+function clearChart(id){var cv=$(id);if(!cv)return;var ctx=cv.getContext("2d");if(!ctx)return;
+ ctx.clearRect(0,0,cv.width,cv.height);}
+var CHARTS=["chartDash","chart1","chart2","chart3","chart4","chart5","chart6","chart7","chart8","chart9","chart10"];
+function clearResults(){lastR=null;
+ $("kpiGrid").innerHTML=kpiNames().map(function(n){
+  return '<div class="kpi"><div class="kl">'+escHtml(n)+'</div><div class="kv">—</div><div class="ku"></div></div>';}).join("");
+ for(var i=1;i<=9;i++){rows("r"+i,[]);warn("warn"+i,[]);}
+ CHARTS.forEach(function(c){if(c!=="chart10")clearChart(c);});}
+function setupCanvas(cv){var dpr=Math.min(window.devicePixelRatio||1,1.5),
+ w=cv.clientWidth||600,h=cv.clientHeight||230;
+ var tw=Math.round(w*dpr),th=Math.round(h*dpr);
+ if(cv.width!==tw||cv.height!==th){cv.width=tw;cv.height=th;}
+ var ctx=cv.getContext("2d");if(!ctx)return null;ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx:ctx,w:w,h:h};}
+function axes(ctx,w,h,xlab,ylab){ctx.strokeStyle="rgba(157,184,214,.5)";ctx.fillStyle="#9db8d6";
+ ctx.font="12px sans-serif";ctx.beginPath();ctx.moveTo(52,14);ctx.lineTo(52,h-34);
+ ctx.lineTo(w-18,h-34);ctx.stroke();ctx.fillText(ylab,6,20);
+ var tw=ctx.measureText(xlab).width;ctx.fillText(xlab,Math.max(56,w-18-tw),h-12);}
+function barChart(id,items,ylab){var cv=$(id);if(!cv)return;var s=setupCanvas(cv);if(!s)return;var ctx=s.ctx,w=s.w,h=s.h;
+ ctx.clearRect(0,0,w,h);axes(ctx,w,h,"",ylab);
+ var vals=items.map(function(it){return it[1];}).filter(function(v){return v!==null&&isFinite(v);});
+ if(!vals.length)return;
+ var vmax=Math.max.apply(null,vals.concat([0])),vmin=Math.min.apply(null,vals.concat([0]));
+ if(vmax===vmin)vmax=vmin+1;
+ var plotW=w-70,plotH=h-52,n=items.length,bw=plotW/n;
+ function Y(v){return 14+plotH*(vmax-v)/(vmax-vmin);}
+ var cols=["#34d399","#38bdf8","#a78bfa","#fbbf24","#f87171","#2dd4bf","#93c5fd","#f0abfc"];
+ items.forEach(function(it,i){if(it[1]===null||!isFinite(it[1]))return;
+  var x=52+i*bw+bw*0.18,y0=Y(0),y1=Y(it[1]);
+  ctx.fillStyle=cols[i%cols.length];
+  ctx.fillRect(x,Math.min(y0,y1),bw*0.64,Math.max(2,Math.abs(y1-y0)));
+  ctx.fillStyle="#e8f3ff";ctx.font="11px sans-serif";
+  var lab=fmt(it[1],Math.abs(it[1])>=100?0:1);
+  ctx.fillText(lab,x,Math.min(y0,y1)-4);
+  ctx.fillStyle="#9db8d6";
+  var name=String(it[0]);if(name.length>12)name=name.slice(0,11)+"…";
+  ctx.fillText(name,x,h-20);});
+ ctx.strokeStyle="rgba(232,243,255,.35)";ctx.beginPath();
+ ctx.moveTo(52,Y(0));ctx.lineTo(w-18,Y(0));ctx.stroke();}
+function lineChart(id,series,xlab,ylab){var cv=$(id);if(!cv)return;var s=setupCanvas(cv);if(!s)return;var ctx=s.ctx,w=s.w,h=s.h;
+ ctx.clearRect(0,0,w,h);axes(ctx,w,h,xlab,ylab);
+ var xs=[],ys=[];series.forEach(function(sr){sr.points.forEach(function(p){
+  if(p[1]!==null&&isFinite(p[1])){xs.push(p[0]);ys.push(p[1]);}});});
+ if(!xs.length)return;
+ var xmin=Math.min.apply(null,xs),xmax=Math.max.apply(null,xs);
+ var ymin=Math.min.apply(null,ys.concat([0])),ymax=Math.max.apply(null,ys);
+ if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;
+ function X(v){return 52+(v-xmin)/(xmax-xmin)*(w-70);}
+ function Y(v){return h-34-(v-ymin)/(ymax-ymin)*(h-52);}
+ series.forEach(function(sr){ctx.strokeStyle=sr.color;ctx.lineWidth=2.4;ctx.beginPath();
+  var started=false;sr.points.forEach(function(p){if(p[1]===null||!isFinite(p[1])){started=false;return;}
+   if(!started){ctx.moveTo(X(p[0]),Y(p[1]));started=true;}else ctx.lineTo(X(p[0]),Y(p[1]));});
+  ctx.stroke();});
+ ctx.fillStyle="#9db8d6";ctx.font="11px sans-serif";
+ var lx=58;series.forEach(function(sr){ctx.fillStyle=sr.color;ctx.fillRect(lx,16,14,4);
+  ctx.fillStyle="#e8f3ff";ctx.fillText(sr.label,lx+18,21);lx+=24+ctx.measureText(sr.label).width+16;});}
+function render(s,R){lastS=s;lastR=R;renderKpis(R);
+ var sn=streamNames();
+ barChart("chartDash",STREAMS.map(function(k){return[sn[k],R.m1.streams[k]];}),"t/day");
+ rows("r1",[["توليد يومي","Daily generation",R.m1.gen,"t/day"],
+  ["توليد سنوي","Annual generation",R.m1.genYr,"t/yr",0],
+  ["سكان مستقبليون","Future population",R.m1.futurePop,"",0],
+  ["توليد مستقبلي","Future generation",R.m1.futureGen,"t/day"],
+  ["محوَّل عن الطمر","Diverted from landfill",R.m1.diverted,"t/day"],
+  ["متبقٍّ للطمر","Residual to landfill",R.m1.residual,"t/day"],
+  ["مجموع تركيب (يجب 100)","Composition sum (must be 100)",R.m1.compSum,"%"],
+  ["كتلة جافة","Dry mass",R.m1.dry,"t/day"],["ماء بالكتلة","Water in mass",R.m1.water,"t/day"],
+  ["حجم سائب","Loose volume",R.m1.volume,"m³/day",1]]
+  .concat(STREAMS.map(function(k){return["تيار: "+sn[k],"Stream: "+sn[k],R.m1.streams[k],"t/day"];})));
+ warn("warn1",[]);
+ barChart("chart1",STREAMS.map(function(k){return[sn[k],s["comp"+k]];}),"%");
+ rows("r2",[["حمولة فعالة/رحلة","Effective payload/trip",R.m2.payload,"t"],
+  ["رحلات/يوم (تقريب لأعلى)","Trips/day (rounded up)",R.m2.trips,"",0],
+  ["شاحنات مطلوبة","Trucks required",R.m2.trucks,"",0],
+  ["كيلومترات مسار/يوم","Route km/day",R.m2.routeKmDay,"km/day",0],
+  ["وقود/يوم","Fuel/day",R.m2.fuel,"L/day",1],
+  ["ساعات طاقم/يوم","Crew-hours/day",R.m2.crewH,"person-h/day",0],
+  ["كلفة رحلات","Trip operating cost",R.m2.costTrips,T("عملة/يوم","currency/day")],
+  ["كلفة وقود","Fuel cost",R.m2.costFuel,T("عملة/يوم","currency/day")],
+  ["كلفة طاقم","Crew cost",R.m2.costCrew,T("عملة/يوم","currency/day")],
+  ["كلفة كلية/يوم","Total cost/day",R.m2.totalCost,T("عملة/يوم","currency/day")],
+  ["كلفة/طن","Cost per tonne",R.m2.costPerT,T("عملة/طن","currency/t")],
+  ["كلفة/أسرة/سنة","Cost/household/yr",R.m2.costPerHouseholdYr,T("عملة/أسرة/سنة","currency/household/yr"),0],
+  ["سعة حاويات/جولة","Container capacity/round",R.m2.contCap,"t",1],
+  ["أسر/حاوية","Households/container",R.m2.householdsPerContainer,"",1],
+  ["جولات حاويات لازمة/يوم","Container rounds needed/day",R.m2.containerRounds,"",2],
+  ["حمولات نقل وسيط/يوم","Transfer loads/day",R.m2.trailerLoads,"",0],
+  ["كيلومترات نقل وسيط/يوم (ذهاب وإياب)","Transfer haul km/day (round trip)",R.m2.haulKmDay,"km/day",0]]);
+ warn("warn2",R.m2.contCap<R.m1.gen?[T("سعة الحاويات بجولة واحدة أقل من التوليد اليومي — يلزم أكثر من جولة أو حاويات أكثر (فحص سعة فقط).","One container round holds less than daily generation — more rounds or containers are needed (capacity check only).")]:[]);
+ barChart("chart2",[[T("رحلات","Trips"),R.m2.costTrips],[T("وقود","Fuel"),R.m2.costFuel],[T("طاقم","Crew"),R.m2.costCrew]],T("عملة/يوم","currency/day"));
+ rows("r3",STREAMS.map(function(k){return["مستخلَص "+sn[k],"Recovered "+sn[k],R.m3.recovered[k],"t/day"];} )
+  .concat([["مستخلَص كلي","Total recovered",R.m3.recoveredTotal,"t/day"],
+   ["متبقّي فرز (residue)","MRF residue",R.m3.residue,"t/day"],
+   ["عائد استخلاص من الدخول","Recovery yield on input",R.m3.yieldPct,"%"],
+   ["كفاءة التقاط (مستخلَص مستهدف ÷ دخول مستهدف، بلا أخرى)","Capture efficiency (recovered target ÷ target input, excl. Other)",R.m3.capturePct,"%"],
+   ["إيراد/يوم بأسعارك","Revenue/day at your prices",R.m3.revenue,T("عملة/يوم","currency/day")],
+   ["إيراد/طن دخول","Revenue/t input",R.m3.revenuePerTInput,T("عملة/طن","currency/t")]]));
+ warn("warn3",[]);
+ barChart("chart3",STREAMS.map(function(k){return[sn[k],R.m3.recovered[k]];})
+  .concat([[T("متبقٍّ","Residue"),R.m3.residue]]),"t/day");
+ rows("r4",[["C/N مادة A","Feedstock A C/N",R.m4.cnA,"",1],
+  ["C/N مادة B","Feedstock B C/N",R.m4.cnB,"",1],
+  ["نسبة خلط B/A رطبة","Wet mix ratio B/A",R.m4.ratio,"kg/kg",3],
+  ["مادة B مطلوبة","Feedstock B required",R.m4.feedB,"t/day"],
+  ["تغذية كلية","Total feed",R.m4.totalFeed,"t/day"],
+  ["C/N خليط (تحقق)","Mix C/N (check)",R.m4.mixCN,"",1],
+  ["رطوبة خليط","Mix moisture",R.m4.mixMoisture,"%"],
+  ["مادة جافة","Dry matter",R.m4.dryMass,"t/day"],
+  ["طلب O₂ مبسّط","Simplified O₂ demand",R.m4.o2TDay,"t O₂/day"],
+  ["هواء منفوخ مبسّط","Simplified blown air",R.m4.airM3Day,"m³/day",0],
+  ["هواء منفوخ","Blown air",R.m4.airM3s,"m³/s",2],
+  ["حجم نشط (بقاء×يومي)","Active volume (retention×daily)",R.m4.activeVol,"m³",0],
+  ["مساحة مع ممرات","Area incl. aisles",R.m4.area,"m²",0],
+  ["ناتج سماد تقريبي/يوم مكافئ","Approx. compost output/day-equivalent",R.m4.output,"t/day"],
+  ["فقد كتلة","Mass loss",R.m4.massLoss,"t/day"]]);
+ var w4=[];if(!R.m4.ok)w4.push(R.m4.undefinedCN?
+  T("C/N غير معرّفة/غير قابلة للتحقيق بهاتين المادتين (نيتروجين صفري أو مادة خاملة) — هذا محصور بقسم 4 فقط وبقية المؤشرات تعمل. مخرجات التسميد —.","C/N is undefined/infeasible with these feedstocks (zero nitrogen or inert material) — scoped to Module 4 only, other KPIs still work. Composting outputs show —."):
+  T("لا توجد نسبة خلط موجبة تحقق C/N الهدف بهاتين المادتين — عدّل الهدف أو خصائص المواد. مخرجات التسميد —.","No positive mix ratio achieves the target C/N with these two feedstocks — change the target or feedstock properties. Composting outputs show —."));
+ if(R.m4.ok&&R.m4.anyRatio)w4.push(T("المادتان عند C/N الهدف أصلاً — أي نسبة خلط تحقق الهدف؛ تُعرض النسبة 0 (أو 1 لمادة A الخاملة) كقيمة مرجعية موسومة.","Both feedstocks are already at the target C/N — any mix ratio achieves the target; ratio shown as 0 (or 1 for inert A) as a labelled reference value."));
+ if(s.carbonA+s.nitrogenA>100||s.carbonB+s.nitrogenB>100)w4.push(T("تحذير: كربون+نيتروجين يتجاوز 100٪ من المادة الجافة في إحدى المادتين — راجع الإدخال.","Warning: carbon+nitrogen exceeds 100% of dry matter in a feedstock — check inputs."));
+ warn("warn4",w4);
+ barChart("chart4",[["A",s.feedA],["B",R.m4.feedB],[T("ناتج","Output"),R.m4.output]],"t/day");
+ rows("r5",[["مواد صلبة TS","Total solids",R.m5.ts,"t/day"],["VS","Volatile solids",R.m5.vs,"t/day"],
+  ["ميثان CH₄","Methane CH₄",R.m5.ch4,"m³/day",0],["غاز حيوي","Biogas",R.m5.biogas,"m³/day",0],
+  ["غاز حيوي/طن تغذية","Biogas/t feed",R.m5.biogasPerTFeed,"m³/t",1],
+  ["كهرباء إجمالية","Gross electricity",R.m5.elecGrossKwh,"kWh_e/day",0],
+  ["كهرباء صافية","Net electricity",R.m5.elecNetKwh,"kWh_e/day",0],
+  ["قدرة متوسطة صافية","Average net power",R.m5.avgMW,"MW_e",3],
+  ["حرارة CHP","CHP heat",R.m5.heatKwh,"kWh_th/day",0],
+  ["VS مدمَّر","VS destroyed",R.m5.vsDestroyed,"t/day"],
+  ["هاضم تقريبي مبسّط","Simplified approx. digestate",R.m5.digestate,"t/day"]]);
+ warn("warn5",s.chpElecPct+s.chpHeatPct>100?[T("كفاءة كهربائية+حرارية تتجاوز 100٪ — راجع الإدخال.","Electrical+thermal efficiency exceeds 100% — check inputs.")]:[]);
+ barChart("chart5",[[T("كهرباء صافية MWh_e/يوم","Net elec. MWh_e/day"),R.m5.elecNetKwh/1000],[T("حرارة MWh_th/يوم","Heat MWh_th/day"),R.m5.heatKwh/1000]],"MWh_e/day · MWh_th/day");
+ rows("r6",[["حجم إجمالي","Gross volume",R.m6.grossVol,"m³",0],
+  ["حجم قابل للاستخدام","Usable volume",R.m6.usableVol,"m³",0],
+  ["حجم نفايات (بعد الغطاء)","Waste volume (after cover)",R.m6.wasteVol,"m³",0],
+  ["حجم غطاء","Cover volume",R.m6.coverVol,"m³",0],
+  ["سعة كتلية","Mass capacity",R.m6.capacityT,"t",0],
+  ["متبقٍّ سنوي حالي","Current annual residual",R.m6.annualResidual,"t/yr",0],
+  ["عمر مطمر", "Landfill life",R.m6.neverFills?T("لا يمتلئ بهذا النموذج (لا متبقٍّ أو نمو سالب كافٍ)","Never fills in this model (no residual or sufficiently negative growth)"):R.m6.life,T("سنة","yr"),1],
+  ["تدرج هيدروليكي بطانة","Liner hydraulic gradient",R.m6.gradient,"",2],
+  ["تسرب دارسي مبسّط","Simplified Darcy leakage",R.m6.leakM3Day,"m³/day",3],
+  ["تسرب دارسي مبسّط","Simplified Darcy leakage",R.m6.leakLDay,"L/day",0],
+  ["كسر تسرب مطر للراشح مبسّط","Simplified rain-to-leachate fraction",R.m6.infilFrac===null?null:R.m6.infilFrac*100,"%"],
+  ["راشح مبسّط سنوي","Simplified annual leachate",R.m6.leachateM3Yr,"m³/yr",0],
+  ["راشح مبسّط يومي","Simplified daily leachate",R.m6.leachateM3Day,"m³/day",2],
+  ["حجم بركة راشح","Leachate pond volume",R.m6.pondVol,"m³",0]]);
+ warn("warn6",R.m6.infilFrac<0?[T("جريان سطحي+تبخر يتجاوز 100٪ من المطر — راشح موازنة الماء غير معرّف ويظهر —، لا يُقصّ صامتاً.","Runoff+ET exceeds 100% of rainfall — water-balance leachate is undefined and shows —, not silently clipped.")]:[]);
+ barChart("chart6",[[T("نفايات","Waste"),R.m6.wasteVol/1000],[T("غطاء","Cover"),R.m6.coverVol/1000]],"×1000 m³");
+ rows("r7",[["دفعات سنوية","Annual cohorts",R.m7.cohorts,"",0],
+  ["كتلة موضوعة كلية","Total placed mass",R.m7.placed,"t",0],
+  ["CH₄ مولَّد سنوي","CH₄ generated/yr",R.m7.qCh4Yr,"m³/yr",0],
+  ["CH₄ مولَّد يومي","CH₄ generated/day",R.m7.qCh4Day,"m³/day",0],
+  ["غاز مطمر كلي سنوي","Total landfill gas/yr",R.m7.qLfgYr,"m³/yr",0],
+  ["CH₄ مجموع سنوي","Captured CH₄/yr",R.m7.capturedYr,"m³/yr",0],
+  ["CH₄ غير مجموع","Uncollected CH₄",R.m7.uncollectedYr,"m³/yr",0],
+  ["CH₄ هارب بعد أكسدة","Fugitive CH₄ after oxidation",R.m7.fugitiveYr,"m³/yr",0],
+  ["CH₄ هارب كتلي","Fugitive CH₄ mass",R.m7.fugitiveT,"t/yr",1],
+  ["CO₂e هارب بـGWP تدخله","Fugitive CO₂e at your GWP",R.m7.co2eYr,"t CO₂e/yr",0],
+  ["كهرباء من CH₄ مجموع","Electricity from captured CH₄",R.m7.elecMwhYr,"MWh_e/yr",0],
+  ["قدرة متوسطة","Average power",R.m7.avgMW,"MW_e",3]]);
+ warn("warn7",[]);
+ var pts=[];for(var yr=0;yr<=30;yr++)pts.push([yr,R.m7.qCh4Yr*Math.exp(-s.kDecay*yr)/1000]);
+ lineChart("chart7",[{label:"CH₄ ×1000 m³/yr",color:"#34d399",points:pts}],
+  T("سنوات من الآن (بلا وضع جديد)","Years from now (no new placement)"),"×1000 m³/yr");
+ rows("r8",[["LHV خليط موزون","Weighted mix LHV",R.m8.lhvMix,"MJ/kg",2],
+  ["قدرة حرارية","Thermal power",R.m8.pTh,"MW_th"],
+  ["قدرة كهربائية إجمالية","Gross electric power",R.m8.pGross,"MW_e"],
+  ["قدرة صافية","Net power",R.m8.pNet,"MW_e"],
+  ["طاقة صافية يومية","Net energy/day",R.m8.mwhDay,"MWh_e/day",1],
+  ["طاقة سنوية عند التوفر","Annual energy at availability",R.m8.mwhYr,"MWh_e/yr",0],
+  ["كهرباء صافية/طن","Net electricity/t",R.m8.kwhPerT,"kWh_e/t",0],
+  ["رماد","Ash",R.m8.ash,"t/day"],
+  ["CO₂ أحفوري بعامل مستخدم","Fossil CO₂ (user factor)",R.m8.fossilCo2TDay,"t/day",1]]);
+ warn("warn8",[]);
+ barChart("chart8",[[T("حرارية MW_th","Thermal MW_th"),R.m8.pTh],[T("إجمالية MW_e","Gross MW_e"),R.m8.pGross],[T("صافية MW_e","Net MW_e"),R.m8.pNet]],"MW_th · MW_e");
+ rows("r9",STREAMS.map(function(k){return["متجنَّب "+sn[k],"Avoided "+sn[k],R.m9.avoidedBy[k],"t CO₂e/day"];} )
+  .concat([["CO₂e متجنَّب كلي (عوامل مستخدم)","Total avoided CO₂e (user factors)",R.m9.avoidedTDay,"t/day"],
+   ["CO₂e متجنَّب سنوي","Annual avoided CO₂e",R.m9.avoidedTYr,"t/yr",0],
+   ["CO₂ وقود جمع","Collection fuel CO₂",R.m9.fuelCo2TDay,"t/day",2],
+   ["CO₂e هارب مطمر/يوم","Landfill fugitive CO₂e/day",R.m9.fugitiveCo2eDay,"t/day",2],
+   ["صافي جزئي معلن الحدود (ليس LCA)","Partial-boundary net (not LCA)",R.m9.netPartialTDay,"t/day"],
+   ["مؤشر دائرية (تعريف المختبر)","Circularity index (lab-defined)",R.m9.circularity,"/100",1],
+   ["رسم EPR سنوي","Annual EPR fee",R.m9.eprFeeYr,T("عملة/سنة","currency/yr"),0],
+   ["رسم EPR/نسمة","EPR fee/capita",R.m9.eprPerCapita,T("عملة/نسمة/سنة","currency/capita/yr"),2]]));
+ warn("warn9",[]);
+ barChart("chart9",STREAMS.map(function(k){return[sn[k],R.m9.avoidedBy[k]];}),"t CO₂e/day");
+}
+function hasNonFinite(o){if(typeof o==="number")return!isFinite(o);
+ if(o&&typeof o==="object"){for(var k in o)if(hasNonFinite(o[k]))return true;}return false;}
+function update(){var s=readState(),bad=validate(s),banner=$("invalidBanner");
+ var msgs=[];
+ if(bad.length)msgs.push(T("مدخلات غير صالحة أو خارج النطاق: ","Invalid or out-of-range inputs: ")+
+  bad.map(function(f){return T(f[1],f[2]);}).join("؛ "));
+ if(isFinite(s.cohortYears)&&!Number.isInteger(s.cohortYears))
+  msgs.push(T("عدد الدفعات السنوية يجب أن يكون عدداً صحيحاً — القيمة الحالية "+s.cohortYears+" مرفوضة ولا تُقرَّب صامتاً.",
+              "Number of annual cohorts must be an integer — current value "+s.cohortYears+" is rejected and never silently rounded."));
+ var sum=compSum(s);
+ if(isFinite(sum)&&Math.abs(sum-100)>0.01+1e-9)
+  msgs.push(T("مجموع تركيب النفايات = "+fmt(sum,2)+"٪ ويجب أن يساوي 100٪ بالضبط — لا تطبيع صامت. صحّح النسب الست في قسم 1.",
+              "Waste composition sums to "+fmt(sum,2)+"% and must equal exactly 100% — no silent normalisation. Fix the six percentages in Module 1."));
+ if(msgs.length){banner.textContent="⚠ "+msgs.join(" · ");banner.classList.add("on");
+  clearResults();return;}
+ banner.textContent="";banner.classList.remove("on");
+ var R=compute(s);
+ if(hasNonFinite(R)){banner.textContent="⚠ "+T("نتجت قيمة غير منتهية — راجع المدخلات القصوى.","A non-finite result occurred — check extreme inputs.");
+  banner.classList.add("on");clearResults();return;}
+ render(s,R);}
+
+function csvSourceLabel(){if(!csvStats)return T("لا تحليل CSV","no CSV analysis");
+ return csvSource==="synthetic"?T("عيّنة اصطناعية SYNTHETIC","SYNTHETIC sample"):T("ملف/نص مستخدم","user file/text");}
+function renderCsvStale(){var el=$("csvStale");if(!el)return;
+ if(csvStats&&$("csvText").value!==csvStats._text){
+  el.textContent="⚠ "+T("النص تغيّر منذ آخر تحليل — اضغط «حلّل CSV» لتحديث النتائج.","Text changed since last analysis — press Analyse CSV to refresh results.");
+  el.classList.add("on");}
+ else{el.textContent="";el.classList.remove("on");}}
+function renderCsv(){renderCsvStale();
+ warn("warn10",csvError?[T("رُفض CSV كله: ","Whole CSV rejected: ")+T(csvError.ar,csvError.en)]:[]);
+ if(!csvStats){rows("r10",[]);$("csvTable").innerHTML="";clearChart("chart10");return;}
+ var a=csvStats;
+ rows("r10",[["مصدر البيانات","Data source",csvSourceLabel(),""],
+  ["صفوف","Rows",a.n,"",0],["من — إلى","From — to",a.firstDate+" → "+a.lastDate,""],
+  ["مجموع كلي","Total tonnes",a.sumT,"t",1],["مجموع محوَّل","Total diverted",a.sumD,"t",1],
+  ["متوسط كلي لكل سجل","Mean tonnes per record",a.meanT,T("طن/سجل","t/record")],
+  ["متوسط محوَّل لكل سجل","Mean diverted per record",a.meanD,T("طن/سجل","t/record")],
+  ["نسبة تحويل كلية","Overall diversion",a.diversionPct,"%"],
+  ["متوسط متحرك 7 سجلات (أخير)","Last 7-record rolling mean",a.lastRollingT,T("طن/سجل","t/record")],
+  ["تحويل متحرك 7 سجلات (أخير)","Last 7-record rolling diversion",a.lastRollingDivPct,"%"],
+  ["ميل انحدار كلي","Regression slope (tonnes)",a.slope,"t/day per day",4],
+  ["تقاطع انحدار","Regression intercept",a.intercept,"t/day",2],
+  ["R² انحدار","Regression R²",a.r2,"",4]]);
+ var show=csvRows.slice(0,100);
+ var head="<tr><th>date</th><th>tonnes</th><th>diverted_tonnes</th><th>diversion%</th><th>rolling7_t_per_record</th></tr>";
+ var body=show.map(function(r,i){var roll=a.rolling[i];
+  return "<tr><td>"+r.date+"</td><td>"+fmt(r.tonnes,2)+"</td><td>"+fmt(r.diverted,2)+"</td><td>"+
+   (r.tonnes>0?fmt(100*r.diverted/r.tonnes,1):"—")+"</td><td>"+(roll?fmt(roll.tonnes,2):"—")+"</td></tr>";}).join("");
+ var note=csvRows.length>100?'<tr><td colspan="5">'+escHtml(T("يُعرض أول 100 صف فقط؛ التحليل يشمل كل الصفوف.","Showing first 100 rows only; analysis covers all rows."))+"</td></tr>":"";
+ $("csvTable").innerHTML=head+body+note;
+ var x0=csvRows[0].time;
+ lineChart("chart10",[
+  {label:"tonnes (t/record)",color:"#38bdf8",points:csvRows.map(function(r){return[(r.time-x0)/86400000,r.tonnes];})},
+  {label:"rolling7 (t/record)",color:"#34d399",points:csvRows.map(function(r,i){return[(r.time-x0)/86400000,a.rolling[i]?a.rolling[i].tonnes:null];})},
+  {label:"diverted (t/record)",color:"#a78bfa",points:csvRows.map(function(r){return[(r.time-x0)/86400000,r.diverted];})}],
+  T("أيام منذ أول تاريخ","Days since first date"),"t/record");}
+function runCsv(silent){var text=$("csvText").value;
+ if(text.trim()===SAMPLE_CSV.trim())csvSource="synthetic";
+ var res=parseCsv(text);
+ if(res.errorAr){csvError={ar:res.errorAr,en:res.errorEn};csvStats=null;csvRows=null;
+  if(!silent)logEvent("رُفض CSV: "+res.errorAr,"CSV rejected: "+res.errorEn);}
+ else{csvError=null;csvRows=res.rows;csvStats=analyseCsvRows(res.rows);csvStats._text=text;
+  if(!silent)logEvent("حُلّل CSV ("+csvSourceLabel()+") — "+csvStats.n+" صفاً، تحويل "+fmt(csvStats.diversionPct,1)+"٪",
+   "CSV analysed ("+csvSourceLabel()+") — "+csvStats.n+" rows, diversion "+fmt(csvStats.diversionPct,1)+"%");}
+ renderCsv();}
+function exportModule(obj,renames){var out={};Object.keys(obj).forEach(function(k){
+ out[renames[k]||k]=obj[k];});return out;}
+function flatResults(){var R=lastR,s=lastS,out={lab:"LAB 71",
+ title:"Solid Waste, Recycling & Circular Economy Engineering Lab",
+ developer:"المطور مرتضى / Developer Mortada",educationalOnly:true,
+ note:"Simplified models labelled; user-input factors; not landfill design/permitting, not certified LCA, not construction.",
+ inputs:s,
+ kpis:{generation_t_day:R.m1.gen,residual_t_day:R.m1.residual,diversion_pct:s.diversionPct,
+  future_generation_t_day:R.m1.futureGen,collection_cost_currency_per_t:R.m2.costPerT,
+  collection_total_cost_currency_per_day:R.m2.totalCost,
+  mrf_recovered_t_day:R.m3.recoveredTotal,mrf_capture_pct_target_excl_other:R.m3.capturePct,
+  mrf_revenue_currency_per_day:R.m3.revenue,mrf_revenue_currency_per_t_input:R.m3.revenuePerTInput,
+  compost_mix_B_per_A:R.m4.ratio,ad_net_mwh_e_day:R.m5.elecNetMwh,ad_heat_mwh_th_day:R.m5.heatKwh/1000,
+  landfill_life_yr:R.m6.life,
+  landfill_gas_ch4_m3_day:R.m7.qCh4Day,wte_thermal_mw_th:R.m8.pTh,wte_net_mw_e:R.m8.pNet,
+  epr_fee_currency_per_year:R.m9.eprFeeYr,epr_fee_currency_per_capita_year:R.m9.eprPerCapita,
+  avoided_co2e_t_day_user_factors:R.m9.avoidedTDay,circularity_index_lab_defined:R.m9.circularity},
+ modules:{m1_generation:R.m1,
+  m2_collection:exportModule(R.m2,{costTrips:"cost_trips_currency_per_day",costFuel:"cost_fuel_currency_per_day",
+   costCrew:"cost_crew_currency_per_day",totalCost:"total_cost_currency_per_day",
+   costPerT:"cost_currency_per_t",costPerHouseholdYr:"cost_currency_per_household_year"}),
+  m3_mrf:exportModule(R.m3,{revenue:"revenue_currency_per_day",revenuePerTInput:"revenue_currency_per_t_input",
+   capturePct:"capture_pct_target_excl_other",recoveredTarget:"recovered_target_t_day"}),
+  m4_composting:R.m4,
+  m5_ad:exportModule(R.m5,{elecGrossKwh:"elec_gross_kwh_e_per_day",elecNetKwh:"elec_net_kwh_e_per_day",
+   elecNetMwh:"elec_net_mwh_e_per_day",avgMW:"avg_mw_e",heatKwh:"heat_kwh_th_per_day"}),
+  m6_landfill:R.m6,
+  m7_landfill_gas:exportModule(R.m7,{elecMwhYr:"elec_mwh_e_per_year",avgMW:"avg_mw_e"}),
+  m8_wte:exportModule(R.m8,{pTh:"p_th_mw_th",pGross:"p_gross_mw_e",pNet:"p_net_mw_e",
+   mwhDay:"mwh_e_per_day",mwhYr:"mwh_e_per_year",kwhPerT:"kwh_e_per_t"}),
+  m9_lca_lite_circularity_epr:exportModule(R.m9,{eprFeeYr:"epr_fee_currency_per_year",
+   eprPerCapita:"epr_fee_currency_per_capita_year"})},
+ csv:csvStats?{source:csvSource,synthetic:csvSource==="synthetic",rows:csvStats.n,
+  sum_tonnes:csvStats.sumT,sum_diverted:csvStats.sumD,diversion_pct:csvStats.diversionPct,
+  mean_t_per_record:csvStats.meanT,mean_diverted_t_per_record:csvStats.meanD,
+  last_rolling7_t_per_record:csvStats.lastRollingT,
+  slope_t_day_per_day:csvStats.slope,intercept_t_day:csvStats.intercept,r2:csvStats.r2}:null};
+ return out;}
+function download(name,content,type){var blob=new Blob([content],{type:type}),
+ url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},2000);}
+function csvCell(v){if(v===null||v===undefined)return"";
+ var str=String(v);if(/[",\n]/.test(str))str='"'+str.replace(/"/g,'""')+'"';return str;}
+function exportData(kind){
+ if(!lastR){setExportStatus(" صحّح المدخلات قبل التصدير."," Fix inputs before exporting.");return;}
+ var data=flatResults();
+ if(kind==="json"){download("lab71-results.json",JSON.stringify(data,null,2),"application/json");}
+ else{var lines=["metric,value"];
+  lines.push("lab,LAB 71");lines.push("educational_only,true");
+  lines.push("csv_source,"+csvCell(csvStats?csvSource:"none"));
+  lines.push("csv_synthetic,"+(csvStats&&csvSource==="synthetic"?"true":"false"));
+  Object.keys(data.kpis).forEach(function(k){lines.push(k+","+csvCell(data.kpis[k]));});
+  if(data.csv)Object.keys(data.csv).forEach(function(k){lines.push("csv_"+k+","+csvCell(data.csv[k]));});
+  download("lab71-results.csv",lines.join("\n"),"text/csv");}
+ setExportStatus(" صُدّر "+kind.toUpperCase()+" بنجاح."," Exported "+kind.toUpperCase()+" successfully.");
+ logEvent("صُدّرت النتائج "+kind.toUpperCase(),"Results exported as "+kind.toUpperCase());}
+/* Sabouna AI */
+var sabHistory=[];
+function updateSabBtn(){var open=$("sabPanel").classList.contains("on");
+ $("sabBtn").setAttribute("aria-expanded",open?"true":"false");
+ $("sabBtn").setAttribute("aria-label",open?T("أغلق صابونة AI","Close Sabouna AI"):T("افتح صابونة AI","Open Sabouna AI"));}
+function applyLang(){document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(function(el){
+  el.textContent=lang==="ar"?el.getAttribute("data-ar"):el.getAttribute("data-en");});
+ document.querySelectorAll("[data-aria-ar]").forEach(function(el){
+  el.setAttribute("aria-label",lang==="ar"?el.getAttribute("data-aria-ar"):el.getAttribute("data-aria-en"));});
+ $("langBtn").textContent=lang==="ar"?"English":"العربية";
+ $("sabInput").setAttribute("aria-label",T("اسأل صابونة AI","Ask Sabouna AI"));
+ $("sabInput").placeholder=T("اسأل صابونة عن المختبر أو مؤشراته…","Ask Sabouna about the lab or its KPIs…");
+ buildFieldsValues();update();renderCsv();renderQuick();renderEventLog();updateSabBtn();
+ if(typeof reduced!=="undefined"&&reduced)drawHero(0);
+ if(exportMsg)setExportStatus(exportMsg.ar,exportMsg.en);}
+function buildFieldsValues(){var cur={};
+ document.querySelectorAll("[data-k]").forEach(function(el){cur[el.getAttribute("data-k")]=el.value;});
+ buildFields();
+ document.querySelectorAll("[data-k]").forEach(function(el){var k=el.getAttribute("data-k");
+  if(cur[k]!==undefined)el.value=cur[k];});}
+function sabAdd(text,who){var d=document.createElement("div");d.className="msg "+who;
+ d.setAttribute("dir","auto");d.textContent=text;$("sabMsgs").appendChild(d);
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;}
+function isGreeting(t){return /(^|[^\p{L}])(hi|hello)(?=$|[^\p{L}])/iu.test(t)||
+ t.indexOf("مرحبا")>=0||t.indexOf("هلا")>=0||t.indexOf("سلام")>=0;}
+function localAnswer(q){var t=q.toLowerCase(),R=lastR;
+ function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>=0)return true;return false;}
+ if(isGreeting(t)&&t.length<30)return T("هلا! أنا صابونة AI. اسألني عن مؤشرات المختبر الحية أو أي قسم: توليد، جمع، MRF، تسميد، هضم، مطمر، غاز، طاقة، دائرية، CSV.",
+  "Hi! I am Sabouna AI. Ask me about the live KPIs or any module: generation, collection, MRF, composting, digestion, landfill, gas, WtE, circularity, CSV.");
+ if(has("مؤشر","kpi","لوحة","dashboard","حية","live")){
+  if(!R)return T("المدخلات الحالية غير صالحة فالمؤشرات —. صحّح الخطأ الأحمر أعلى اللوحة (غالباً مجموع التركيب يجب 100٪).",
+   "Current inputs are invalid so KPIs show —. Fix the red error above the dashboard (usually composition must sum to 100%).");
+  return T("المؤشرات الحية: توليد "+fmt(R.m1.gen)+" طن/يوم، متبقٍّ "+fmt(R.m1.residual)+"، كلفة جمع "+fmt(R.m2.costPerT)+" عملة/طن، مستخلَص MRF "+fmt(R.m3.recoveredTotal)+" طن/يوم، عمر مطمر "+fmt(R.m6.life,1)+" سنة، WtE صافية "+fmt(R.m8.pNet)+" MW_e، دائرية "+fmt(R.m9.circularity,1)+"/100.",
+   "Live KPIs: generation "+fmt(R.m1.gen)+" t/day, residual "+fmt(R.m1.residual)+", collection cost "+fmt(R.m2.costPerT)+" currency/t, MRF recovered "+fmt(R.m3.recoveredTotal)+" t/day, landfill life "+fmt(R.m6.life,1)+" yr, WtE net "+fmt(R.m8.pNet)+" MW_e, circularity "+fmt(R.m9.circularity,1)+"/100.");}
+ if(has("تركيب","composition","100"))return T("نسب التركيب الست في قسم 1 يجب أن مجموعها 100٪ بالضبط؛ المختبر لا يطبّع صامتاً أبداً — إذا اختلف المجموع تظهر المؤشرات — مع خطأ صريح. عدّل النسب حتى تصل 100.",
+  "The six composition percentages in Module 1 must sum to exactly 100%; the lab never silently normalises — otherwise KPIs show — with an explicit error. Adjust percentages until they reach 100.");
+ if(has("توليد","generation","سكان"))return R?T("التوليد الحالي "+fmt(R.m1.gen)+" طن/يوم ("+fmt(R.m1.genYr,0)+" طن/سنة)، مستقبلي "+fmt(R.m1.futureGen)+" طن/يوم، محوَّل "+fmt(R.m1.diverted)+" ومتبقٍّ "+fmt(R.m1.residual)+" طن/يوم.",
+  "Current generation is "+fmt(R.m1.gen)+" t/day ("+fmt(R.m1.genYr,0)+" t/yr), future "+fmt(R.m1.futureGen)+" t/day, diverted "+fmt(R.m1.diverted)+" and residual "+fmt(R.m1.residual)+" t/day.")
+  :T("صحّح المدخلات أولاً لعرض التوليد.","Fix inputs first to see generation.");
+ if(has("جمع","collection","شاحنة","truck","كلفة"))return R?T("الجمع: "+R.m2.trips+" رحلة/يوم بـ"+R.m2.trucks+" شاحنة، وقود "+fmt(R.m2.fuel,1)+" لتر/يوم، كلفة كلية "+fmt(R.m2.totalCost)+" عملة/يوم أي "+fmt(R.m2.costPerT)+" عملة/طن بأسعار تدخلها أنت.",
+  "Collection: "+R.m2.trips+" trips/day with "+R.m2.trucks+" trucks, fuel "+fmt(R.m2.fuel,1)+" L/day, total cost "+fmt(R.m2.totalCost)+" currency/day i.e. "+fmt(R.m2.costPerT)+" currency/t at prices you enter.")
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("mrf","فرز","استخلاص","recovery"))return R?T("MRF: مستخلَص "+fmt(R.m3.recoveredTotal)+" طن/يوم، متبقّي فرز "+fmt(R.m3.residue)+"، التقاط "+fmt(R.m3.capturePct,1)+"٪ من المواد المستهدفة (بلا أخرى)، إيراد "+fmt(R.m3.revenue)+" عملة/يوم بأسعارك.",
+  "MRF: recovered "+fmt(R.m3.recoveredTotal)+" t/day, residue "+fmt(R.m3.residue)+", capture "+fmt(R.m3.capturePct,1)+"% of target materials (excl. Other), revenue "+fmt(R.m3.revenue)+" currency/day at your prices.")
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("تسميد","compost","c/n"))return R?(R.m4.ok?T("التسميد: نسبة B/A = "+fmt(R.m4.ratio,3)+" كغ/كغ، B مطلوبة "+fmt(R.m4.feedB)+" طن/يوم، رطوبة خليط "+fmt(R.m4.mixMoisture,1)+"٪، مساحة "+fmt(R.m4.area,0)+" م². التهوية مبسّطة موسومة.",
+  "Composting: B/A = "+fmt(R.m4.ratio,3)+" kg/kg, B required "+fmt(R.m4.feedB)+" t/day, mix moisture "+fmt(R.m4.mixMoisture,1)+"%, area "+fmt(R.m4.area,0)+" m². Aeration is labelled simplified.")
+  :T("لا نسبة خلط موجبة تحقق C/N الهدف بالمادتين الحاليتين (قد تكون C/N غير معرّفة بنيتروجين صفري) — عدّل الهدف أو الخصائص. هذا محصور بقسم 4.","No positive mix ratio achieves the target C/N with the current feedstocks (C/N may be undefined with zero nitrogen) — change the target or properties. Scoped to Module 4."))
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("هضم","digestion","bmp","غاز حيوي","biogas"))return R?T("الهضم: VS = "+fmt(R.m5.vs)+" طن/يوم، ميثان "+fmt(R.m5.ch4,0)+" م³/يوم بـBMP تدخله، كهرباء صافية "+fmt(R.m5.elecNetMwh)+" MWh_e/يوم، حرارة "+fmt(R.m5.heatKwh/1000)+" MWh_th/يوم، هاضم تقريبي "+fmt(R.m5.digestate)+" طن/يوم.",
+  "Digestion: VS = "+fmt(R.m5.vs)+" t/day, methane "+fmt(R.m5.ch4,0)+" m³/day at your BMP, net electricity "+fmt(R.m5.elecNetMwh)+" MWh_e/day, heat "+fmt(R.m5.heatKwh/1000)+" MWh_th/day, approx. digestate "+fmt(R.m5.digestate)+" t/day.")
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("غاز مطمر","landfill gas","landgem","ميثان"))return R?T("غاز المطمر (درجة أولى بدفعات): CH₄ مولَّد "+fmt(R.m7.qCh4Day,0)+" م³/يوم، مجموع "+fmt(R.m7.capturedYr,0)+" م³/سنة، CO₂e هارب "+fmt(R.m7.co2eYr,0)+" طن/سنة بـGWP تدخله.",
+  "Landfill gas (cohort first-order): CH₄ generated "+fmt(R.m7.qCh4Day,0)+" m³/day, captured "+fmt(R.m7.capturedYr,0)+" m³/yr, fugitive CO₂e "+fmt(R.m7.co2eYr,0)+" t/yr at your GWP.")
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("مطمر","landfill","راشح","leachate","بطانة"))return R?T("المطمر: سعة "+fmt(R.m6.capacityT,0)+" طن، عمر "+(R.m6.neverFills?T("لا يمتلئ بهذا النموذج","never fills in this model"):fmt(R.m6.life,1)+T(" سنة"," yr"))+"، تسرب دارسي مبسّط "+fmt(R.m6.leakM3Day,3)+" م³/يوم، راشح مبسّط "+fmt(R.m6.leachateM3Day)+" م³/يوم. تعليمي — ليس تصميم/ترخيص.",
+  "Landfill: capacity "+fmt(R.m6.capacityT,0)+" t, life "+(R.m6.neverFills?"never fills in this model":fmt(R.m6.life,1)+" yr")+", simplified Darcy leakage "+fmt(R.m6.leakM3Day,3)+" m³/day, simplified leachate "+fmt(R.m6.leachateM3Day)+" m³/day. Educational — not design/permitting.")
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("طاقة","wte","lhv","حرق"))return R?T("WtE: LHV خليط "+fmt(R.m8.lhvMix)+" MJ/كغ بقيم تدخلها، قدرة حرارية "+fmt(R.m8.pTh)+" MW_th، صافية "+fmt(R.m8.pNet)+" MW_e، رماد "+fmt(R.m8.ash)+" طن/يوم.",
+  "WtE: mix LHV "+fmt(R.m8.lhvMix)+" MJ/kg at values you enter, thermal "+fmt(R.m8.pTh)+" MW_th, net power "+fmt(R.m8.pNet)+" MW_e, ash "+fmt(R.m8.ash)+" t/day.")
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("دائرية","circular","epr","lca"))return R?T("مؤشر دائرية (تعريف هذا المختبر: 0.4 تحويل+0.3 التقاط+0.2 محتوى معاد+0.1 إعادة استخدام) = "+fmt(R.m9.circularity,1)+"/100. CO₂e متجنَّب "+fmt(R.m9.avoidedTDay)+" طن/يوم بعوامل مستخدم — ليس LCA معتمداً. رسم EPR "+fmt(R.m9.eprFeeYr,0)+" عملة/سنة.",
+  "Circularity index (this lab's definition: 0.4 diversion+0.3 capture+0.2 recycled content+0.1 reuse) = "+fmt(R.m9.circularity,1)+"/100. Avoided CO₂e "+fmt(R.m9.avoidedTDay)+" t/day from user factors — NOT certified LCA. EPR fee "+fmt(R.m9.eprFeeYr,0)+" currency/yr.")
+  :T("صحّح المدخلات أولاً.","Fix inputs first.");
+ if(has("csv"))return csvStats?T("CSV الحالي ("+csvSourceLabel()+"): "+csvStats.n+" صفاً، تحويل كلي "+fmt(csvStats.diversionPct,1)+"٪، متوسط كل سجل "+fmt(csvStats.meanT)+" طن/سجل، متوسط متحرك 7 سجلات أخير "+fmt(csvStats.lastRollingT)+" طن/سجل، ميل "+fmt(csvStats.slope,4)+" طن/يوم لكل يوم، تقاطع "+fmt(csvStats.intercept)+" طن/يوم، وR²="+fmt(csvStats.r2,3)+".",
+  "Current CSV ("+csvSourceLabel()+"): "+csvStats.n+" rows, overall diversion "+fmt(csvStats.diversionPct,1)+"%, mean "+fmt(csvStats.meanT)+" t/record, last 7-record rolling mean "+fmt(csvStats.lastRollingT)+" t/record, slope "+fmt(csvStats.slope,4)+" t/day per day, intercept "+fmt(csvStats.intercept)+" t/day, and R²="+fmt(csvStats.r2,3)+".")
+  :T("لا تحليل CSV صالح حالياً. الترويسة بالضبط date,tonnes,diverted_tonnes و7 صفوف على الأقل.","No valid CSV analysis right now. Header must be exactly date,tonnes,diverted_tonnes with at least 7 rows.");
+ if(has("حدود","limits","تعليمي","educational","تصميم"))return T("تعليمي فقط: ليس تصميم مطمر/ترخيصاً ولا LCA معتمداً ولا إنشاء. النماذج المبسّطة (تهوية تسميد، هاضم، دارسي بطانة، راشح) موسومة، والعوامل والأسعار وBMP وLHV وGWP إدخال مستخدم، وعيّنة CSV اصطناعية SYNTHETIC.",
+  "Educational only: not landfill design/permitting, not certified LCA, not construction. Simplified models (compost aeration, digestate, Darcy liner, leachate) are labelled, factors/prices/BMP/LHV/GWP are user inputs, and the CSV sample is SYNTHETIC.");
+ if(has("استخدام","how","كيف","use"))return T("عدّل أي مدخل بالأقسام العشرة وستتحدث 14 مؤشراً والرسوم فوراً. تأكد مجموع التركيب 100٪. الصق CSV بالترويسة الدقيقة أو استخدم العيّنة الاصطناعية الموسومة، ثم صدّر CSV/JSON من اللوحة.",
+  "Edit any input in the ten modules and the 14 KPIs and charts update immediately. Keep composition summing to 100%. Paste CSV with the exact header or use the labelled synthetic sample, then export CSV/JSON from the dashboard.");
+ if(has("من صنع","من طور","who made","developer","مطور"))return T("طوّر هذا المختبر المطور مرتضى / Developer Mortada ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS (LAB 71).",
+  "This lab was developed by Developer Mortada (المطور مرتضى) within MURTAZA ENGINEERING & TECHNOLOGY LABS (LAB 71).");
+ return null;}
+function askSabouna(){var inp=$("sabInput"),q=inp.value.trim();if(!q)return;inp.value="";
+ sabAdd(q,"me");sabHistory.push({role:"user",content:q});
+ var local=localAnswer(q);
+ if(local!==null){sabAdd(local,"bot");sabHistory.push({role:"assistant",content:local});return;}
+ var thinking=sabAdd(T("صابونة تفكّر…","Sabouna is thinking…"),"bot");
+ fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({message:q,project:"LAB 71 Solid Waste Recycling Circular Economy",lang:lang,
+   history:sabHistory.slice(-10)})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+ .then(function(res){var reply=res.j&&res.j.reply;
+  if(res.ok&&reply){thinking.textContent=reply;sabHistory.push({role:"assistant",content:reply});}
+  else{thinking.textContent=(res.j&&res.j.error)||T("صابونة غير متاحة حالياً للأسئلة العامة — جرّب سؤالاً عن مؤشرات المختبر وسأجيب محلياً من البيانات الحية.",
+   "Sabouna is currently unavailable for general questions — try asking about the lab KPIs and I will answer locally from live data.");}})
+ .catch(function(){thinking.textContent=T("تعذّر الوصول لصابونة للأسئلة العامة حالياً — أسئلة المختبر والمؤشرات أجيب عنها محلياً من البيانات الحية.",
+  "Could not reach Sabouna for general questions right now — lab and KPI questions are answered locally from live data.");});}
+function renderQuick(){var qs=[T("المؤشرات الحية","Live KPIs"),T("التركيب 100٪","Composition 100%"),
+ T("MRF والاستخلاص","MRF recovery"),T("التسميد C/N","Composting C/N"),
+ T("عمر المطمر","Landfill life"),T("الدائرية وEPR","Circularity & EPR"),T("حدود النموذج","Model limits")];
+ $("sabQuick").innerHTML="";qs.forEach(function(q){var b=document.createElement("button");
+  b.type="button";b.textContent=q;
+  b.addEventListener("click",function(){$("sabInput").value=q;askSabouna();});
+  $("sabQuick").appendChild(b);});}
+
+/* Animation v2 living hero + background particles: single rAF, DPR<=1.5, pause when hidden */
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var particles=[],heroVisible=true,rafId=null,mouseX=-999,mouseY=-999;
+function initParticles(){var w=window.innerWidth,h=window.innerHeight;
+ var n=Math.max(26,Math.min(72,Math.round(w*h/22000)));particles=[];
+ var cols=["52,211,153","56,189,248","167,139,250"];
+ for(var i=0;i<n;i++)particles.push({x:Math.random()*w,y:Math.random()*h,
+  vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35,r:1+Math.random()*1.8,c:cols[i%3]});}
+function drawBg(){var cv=$("mzCanvas");if(!cv)return;
+ var dpr=Math.min(window.devicePixelRatio||1,1.5),w=window.innerWidth,h=window.innerHeight;
+ if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  cv.style.width=w+"px";cv.style.height=h+"px";}
+ var ctx=cv.getContext("2d");if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ particles.forEach(function(p){var dx=p.x-mouseX,dy=p.y-mouseY,d2=dx*dx+dy*dy;
+  if(d2<12000&&d2>1){p.x+=dx/Math.sqrt(d2)*0.7;p.y+=dy/Math.sqrt(d2)*0.7;}
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+  ctx.fillStyle="rgba("+p.c+",.75)";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+ for(var i=0;i<particles.length;i++)for(var j=i+1;j<particles.length;j++){
+  var a=particles[i],b=particles[j],dd=(a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y);
+  if(dd<11000){ctx.strokeStyle="rgba(56,189,248,"+(0.16*(1-dd/11000))+")";
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}}
+function drawHero(t){var cv=$("heroCanvas");if(!cv)return;
+ var s=setupCanvas(cv);if(!s)return;var ctx=s.ctx,w=s.w,h=s.h,time=(t||0)/1000;
+ ctx.clearRect(0,0,w,h);
+ var cx=w/2,cy=h/2,R=Math.min(w,h)*0.34;
+ var cols=["#34d399","#38bdf8","#a78bfa","#fbbf24","#f87171","#2dd4bf"];
+ var names=lang==="ar"?["عضويات","ورق","بلاستيك","زجاج","معادن","طاقة"]:["Organics","Paper","Plastic","Glass","Metals","Energy"];
+ /* rotating circular-economy ring with arrowheads */
+ for(var k=0;k<6;k++){var a0=time*0.25+k*Math.PI/3,a1=a0+Math.PI/3-0.14;
+  ctx.strokeStyle=cols[k];ctx.lineWidth=7;ctx.lineCap="round";
+  ctx.beginPath();ctx.arc(cx,cy,R,a0,a1);ctx.stroke();
+  var ax=cx+Math.cos(a1)*R,ay=cy+Math.sin(a1)*R;
+  ctx.fillStyle=cols[k];ctx.beginPath();
+  ctx.moveTo(ax+Math.cos(a1+Math.PI/2)*13,ay+Math.sin(a1+Math.PI/2)*13);
+  ctx.lineTo(ax+Math.cos(a1)*9,ay+Math.sin(a1)*9);
+  ctx.lineTo(ax-Math.cos(a1)*9,ay-Math.sin(a1)*9);ctx.closePath();ctx.fill();}
+ /* stream nodes orbiting opposite, pulsing */
+ for(var i=0;i<6;i++){var ang=-time*0.18+i*Math.PI/3;
+  var nx=cx+Math.cos(ang)*R*0.72,ny=cy+Math.sin(ang)*R*0.72;
+  var pulse=13+Math.sin(time*3+i*1.1)*3;
+  var grad=ctx.createRadialGradient(nx-4,ny-4,2,nx,ny,pulse+8);
+  grad.addColorStop(0,"#ffffff");grad.addColorStop(0.35,cols[i]);grad.addColorStop(1,"rgba(4,12,24,.2)");
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(nx,ny,pulse,0,7);ctx.fill();
+  ctx.fillStyle="#e8f3ff";ctx.font="bold 11px sans-serif";ctx.textAlign="center";
+  ctx.fillText(names[i],nx,ny+pulse+15);}
+ ctx.textAlign="left";
+ /* glowing core */
+ var core=ctx.createRadialGradient(cx-6,cy-8,4,cx,cy,R*0.42);
+ core.addColorStop(0,"rgba(167,243,208,.95)");core.addColorStop(0.5,"rgba(52,211,153,.55)");
+ core.addColorStop(1,"rgba(56,189,248,.08)");
+ ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,R*0.40+Math.sin(time*2)*3,0,7);ctx.fill();
+ ctx.fillStyle="#04263a";ctx.font="bold "+Math.max(13,R*0.17)+"px sans-serif";ctx.textAlign="center";
+ ctx.fillText("LAB 71",cx,cy+2);
+ ctx.font="bold 11px sans-serif";
+ ctx.fillText(lang==="ar"?"اقتصاد دائري":"CIRCULAR ECONOMY",cx,cy+R*0.22);
+ ctx.textAlign="left";
+ /* travelling sparks on ring */
+ for(var m=0;m<14;m++){var sa=time*0.9+m*(Math.PI*2/14);
+  ctx.fillStyle="rgba(232,243,255,.9)";ctx.beginPath();
+  ctx.arc(cx+Math.cos(sa)*R,cy+Math.sin(sa)*R,2.2,0,7);ctx.fill();}}
+function loop(t){drawBg();if(heroVisible)drawHero(t||0);rafId=requestAnimationFrame(loop);}
+function startAnim(){if(reduced){drawHero(0);return;}
+ if(rafId===null)rafId=requestAnimationFrame(loop);}
+function moveEyes(cx,cy){if(reduced)return;var btn=$("sabBtn"),r=btn.getBoundingClientRect();
+ var bx=r.left+r.width/2,by=r.top+r.height/2;
+ var dx=cx-bx,dy=cy-by,d=Math.hypot(dx,dy)||1;
+ var mx=Math.max(-4,Math.min(4,dx/d*4)),my=Math.max(-3,Math.min(4,dy/d*4));
+ btn.querySelectorAll(".pupil").forEach(function(p){
+  p.style.transform="translate("+mx+"px,"+my+"px)";});}
+/* wiring + init */
+$("langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";applyLang();
+ logEvent("بُدّلت اللغة إلى العربية","Language switched to English");});
+$("expCsv").addEventListener("click",function(){exportData("csv");});
+$("expJson").addEventListener("click",function(){exportData("json");});
+$("csvAnalyse").addEventListener("click",function(){
+ csvSource=$("csvText").value.trim()===SAMPLE_CSV.trim()?"synthetic":"user";runCsv(false);});
+$("csvSample").addEventListener("click",function(){$("csvText").value=SAMPLE_CSV;
+ csvSource="synthetic";runCsv(false);
+ logEvent("استُعيدت العيّنة الاصطناعية SYNTHETIC","SYNTHETIC sample restored");});
+$("csvText").addEventListener("input",function(){renderCsvStale();});
+$("csvFile").addEventListener("change",function(){var f=this.files[0];if(!f)return;
+ var reader=new FileReader();reader.onload=function(){$("csvText").value=String(reader.result||"");
+  csvSource="user";runCsv(false);};reader.readAsText(f);});
+function closeSab(){var p=$("sabPanel");if(!p.classList.contains("on"))return;
+ p.classList.remove("on");updateSabBtn();$("sabBtn").focus();}
+$("sabBtn").addEventListener("click",function(){var p=$("sabPanel");
+ var wasOn=p.classList.contains("on");
+ p.classList.toggle("on");updateSabBtn();
+ if(wasOn){$("sabBtn").focus();return;}
+ $("sabInput").focus();
+ if(p.classList.contains("on")&&$("sabMsgs").children.length===0)
+  sabAdd(T("هلا! أنا صابونة AI، مساعد هذا المختبر. اسألني عن المؤشرات الحية أو أي قسم من الأقسام العشرة.",
+   "Hi! I am Sabouna AI, this lab's assistant. Ask me about the live KPIs or any of the ten modules."),"bot");});
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSab();});
+$("sabSend").addEventListener("click",askSabouna);
+$("sabInput").addEventListener("keydown",function(e){if(e.key==="Enter")askSabouna();});
+document.addEventListener("pointermove",function(e){mouseX=e.clientX;mouseY=e.clientY;
+ moveEyes(e.clientX,e.clientY);
+ var g=$("mzGlow");if(g){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";}});
+document.addEventListener("touchmove",function(e){if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+window.addEventListener("scroll",function(){var max=document.documentElement.scrollHeight-window.innerHeight;
+ $("mzScroll").style.width=(max>0?(100*window.scrollY/max):0)+"%";},{passive:true});
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden){if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}}
+ else startAnim();});
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){
+ heroVisible=es[0].isIntersecting;},{threshold:0.02}).observe($("heroCanvas"));
+var resizeTimer=null;
+window.addEventListener("resize",function(){clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(function(){initParticles();update();renderCsv();
+  if(reduced)drawHero(0);},180);});
+buildFields();
+$("csvText").value=SAMPLE_CSV;csvSource="synthetic";
+applyLang();runCsv(true);
+logEvent("بدأت جلسة LAB 71 — حُسبت المؤشرات من المدخلات الافتراضية وحُلّلت العيّنة الاصطناعية SYNTHETIC",
+ "LAB 71 session started — KPIs computed from default inputs and SYNTHETIC sample analysed");
+initParticles();startAnim();
+
+</script>
+</body>
+</html>

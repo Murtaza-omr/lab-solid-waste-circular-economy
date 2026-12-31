@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 71 — Solid Waste, Recycling & Circular Economy Engineering Lab"
+authors:
+  - name: "المطور مرتضى / Developer Mortada"
+    alias: "MURTAZA"
+version: "1.0.0"
+date-released: "2026-12-31"
+url: "https://murtaza-omr.github.io/lab-solid-waste-circular-economy/"
+repository-code: "https://github.com/Murtaza-omr/lab-solid-waste-circular-economy"
+license: MIT
+abstract: "Interactive bilingual educational lab: waste generation/composition, collection/transfer, MRF mass balance, composting C/N mixing, anaerobic digestion, landfill capacity/life with simplified Darcy leakage and leachate balance, cohort first-order landfill gas, waste-to-energy LHV, LCA-lite circularity/EPR, strict CSV diversion analysis. Educational only, simplified models labelled, synthetic CSV sample."
